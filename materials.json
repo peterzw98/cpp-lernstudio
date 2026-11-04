@@ -1,0 +1,169 @@
+[
+  {
+    "id": "words",
+    "title": "Übung 1 · Worte sortieren",
+    "type": "Aufgabe",
+    "path": "material/uebung-01-worte-sortieren.pdf",
+    "source": "https://www.computerix.info/aikprog3/uebung1.pdf",
+    "pages": 1,
+    "bytes": 66889,
+    "sha256": "0ed83a4596cd8b5bcdcb61e0f04178ad070a7231c36c594a28a9f435afe666a4",
+    "previewPaths": [
+      "material/vorschau/words-1.webp"
+    ]
+  },
+  {
+    "id": "count",
+    "title": "Übung 2 · Zahlen zählen",
+    "type": "Aufgabe",
+    "path": "material/uebung-02-zahlen-zaehlen.pdf",
+    "source": "https://www.computerix.info/aikprog3/uebung2.pdf",
+    "pages": 1,
+    "bytes": 60120,
+    "sha256": "93811a5a2c39ce8509e008b68d34a7be2fb64946477d64a31b8573fe78afd79e",
+    "previewPaths": [
+      "material/vorschau/count-1.webp"
+    ]
+  },
+  {
+    "id": "array",
+    "title": "Übung 10 · Rechenoperationen auf dynamischen Arrays",
+    "type": "Aufgabe",
+    "path": "material/uebung-10-dynamische-arrays.pdf",
+    "source": "https://www.computerix.info/aikprog3/uebung13.pdf",
+    "pages": 2,
+    "bytes": 83984,
+    "sha256": "47aeedefd1d9c530eeb02ad080d9e97b038a6f9f1dbb6ee2a0dcf93ff4ab82bb",
+    "previewPaths": [
+      "material/vorschau/array-1.webp",
+      "material/vorschau/array-2.webp"
+    ]
+  },
+  {
+    "id": "lots",
+    "title": "Übung 7 · Zahlenlose",
+    "type": "Aufgabe",
+    "path": "material/uebung-07-zahlenlose.pdf",
+    "source": "https://www.computerix.info/dhge-prog-cpp/lose.pdf",
+    "pages": 2,
+    "bytes": 93987,
+    "sha256": "64dd0b4074adbe40ccafbe56ce23316e1251354577d1bfd3f10f4862712c0573",
+    "previewPaths": [
+      "material/vorschau/lots-1.webp",
+      "material/vorschau/lots-2.webp"
+    ]
+  },
+  {
+    "id": "stack",
+    "title": "Algo-Übung 2 · Stack als Liste",
+    "type": "Aufgabe",
+    "path": "material/algo-02-stack-als-liste.pdf",
+    "source": "https://www.computerix.info/dhge-prog-algo/list-stack.pdf",
+    "pages": 2,
+    "bytes": 70339,
+    "sha256": "d975b85329d0dbb5fc3bdcc4ed02f857ec640fbbeb405f21ec906ca266096f33",
+    "previewPaths": [
+      "material/vorschau/stack-1.webp",
+      "material/vorschau/stack-2.webp"
+    ]
+  },
+  {
+    "id": "references",
+    "title": "Referenzen",
+    "type": "Lesestoff",
+    "path": "material/referenzen.pdf",
+    "source": "https://www.computerix.info/skripten/referenz.pdf",
+    "pages": 2,
+    "bytes": 101613,
+    "sha256": "0536d7bc221afa225479e4b8ab691ff7accf9a3ab6392906cdc2c60b21efeafd",
+    "previewPaths": [
+      "material/vorschau/references-1.webp",
+      "material/vorschau/references-2.webp"
+    ]
+  },
+  {
+    "id": "initializers",
+    "title": "Initialisierungslisten",
+    "type": "Lesestoff",
+    "path": "material/initialisierungslisten.pdf",
+    "source": "https://www.computerix.info/skripten/initliste.pdf",
+    "pages": 1,
+    "bytes": 67511,
+    "sha256": "f26e5894459fd0ab09dfc4c95cd2be1d82eceefc54c4669cab91dfc255e6d6b3",
+    "previewPaths": [
+      "material/vorschau/initializers-1.webp"
+    ]
+  },
+  {
+    "id": "allocation",
+    "title": "new und delete",
+    "type": "Lesestoff",
+    "path": "material/new-und-delete.pdf",
+    "source": "https://www.computerix.info/skripten/new.pdf",
+    "pages": 1,
+    "bytes": 64507,
+    "sha256": "0a6bed16eb1f1e695bfd4df15a56a52065c7becefa633946c7899e90014a62e1",
+    "previewPaths": [
+      "material/vorschau/allocation-1.webp"
+    ]
+  },
+  {
+    "id": "dynamic",
+    "title": "Objekte mit dynamischen Daten",
+    "type": "Lesestoff",
+    "path": "material/dynamische-daten.pdf",
+    "source": "https://www.computerix.info/skripten/dynarrays.pdf",
+    "pages": 1,
+    "bytes": 61417,
+    "sha256": "c2362446ea04f5164d7f47302a7d5a1293eb0b591e1bc863e5e51a494508c375",
+    "previewPaths": [
+      "material/vorschau/dynamic-1.webp"
+    ]
+  },
+  {
+    "id": "virtual",
+    "title": "Virtuelle Methoden",
+    "type": "Lesestoff",
+    "path": "material/virtuelle-methoden.pdf",
+    "source": "https://www.computerix.info/skripten/virtual.pdf",
+    "pages": 2,
+    "bytes": 80508,
+    "sha256": "c1f89b0a8e9d35beb9bae65f79e8d6aea5f7e3b5afec11c6355713b1fdcde8f0",
+    "previewPaths": [
+      "material/vorschau/virtual-1.webp",
+      "material/vorschau/virtual-2.webp"
+    ]
+  },
+  {
+    "id": "static",
+    "title": "Statische Member und Methoden",
+    "type": "Lesestoff",
+    "path": "material/statische-member.pdf",
+    "source": "https://www.computerix.info/skripten/static.pdf",
+    "pages": 2,
+    "bytes": 86585,
+    "sha256": "3e34d7911505b2ce54929ef4ef9306f46f47d50ba764a649c4ce039cf0f5d893",
+    "previewPaths": [
+      "material/vorschau/static-1.webp",
+      "material/vorschau/static-2.webp"
+    ]
+  },
+  {
+    "id": "exam",
+    "title": "Klausur-Checkliste C++ und Algo",
+    "type": "Klausur",
+    "path": "material/klausur-checkliste.pdf",
+    "source": "Vom Nutzer bereitgestellt",
+    "pages": 6,
+    "bytes": 127637,
+    "sha256": "8a32a1d685beb3038096b1f0c977ca2d07636c5467fb99440804feb69bb9c0dd",
+    "previewPaths": [
+      "material/vorschau/exam-1.webp",
+      "material/vorschau/exam-2.webp",
+      "material/vorschau/exam-3.webp",
+      "material/vorschau/exam-4.webp",
+      "material/vorschau/exam-5.webp",
+      "material/vorschau/exam-6.webp"
+    ]
+  }
+]

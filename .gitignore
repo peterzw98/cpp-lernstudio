@@ -1,0 +1,8 @@
+**/CPP-Lernstand-*.json
+.env*
+node_modules/
+temp/
+tmp/
+tests/qa*
+PLAN.md
+material/download-originals.py

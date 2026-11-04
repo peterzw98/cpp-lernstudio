@@ -1,0 +1,13 @@
+{
+  "name": "cpp-lernstudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lokale C++-Lernapp mit Etappen, Originalaufgaben und Antwortexport.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  }
+}
