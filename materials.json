@@ -165,5 +165,194 @@
       "material/vorschau/exam-5.webp",
       "material/vorschau/exam-6.webp"
     ]
+  },
+  {
+    "id": "script-cpp",
+    "title": "Skriptum C++",
+    "type": "Lesestoff",
+    "path": "material/script-cpp.pdf",
+    "source": "https://www.computerix.info/skripten/stoff-c++.pdf",
+    "bytes": 1550576,
+    "sha256": "c0d5098e2d790b9878329815851c2d7977de535548da92b5c91ccd546419930a"
+  },
+  {
+    "id": "script-algo",
+    "title": "Skriptum Algorithmen",
+    "type": "Lesestoff",
+    "path": "material/script-algo.pdf",
+    "source": "https://www.computerix.info/skripten/prog-alg.pdf",
+    "bytes": 716115,
+    "sha256": "f61c8e3f876288a61b35048e653542c7ecebc39e7a8ce5c695fcd4d6f600083a"
+  },
+  {
+    "id": "backtracking",
+    "title": "Folien Backtracking",
+    "type": "Lesestoff",
+    "path": "material/backtracking.pdf",
+    "source": "https://www.computerix.info/skripten/backtrack.pdf",
+    "bytes": 103081,
+    "sha256": "e545bb975b0fe4e45127e0d7559b8ccbce9de6c5997bf6d125266ace057594b7"
+  },
+  {
+    "id": "operators",
+    "title": "Operator Overloading",
+    "type": "Lesestoff",
+    "path": "material/operators.pdf",
+    "source": "https://www.computerix.info/skripten/operover.pdf",
+    "bytes": 101240,
+    "sha256": "7ff53f941230cf8a94befd81267294f4a02588892328aabb5de0675510b01008"
+  },
+  {
+    "id": "templates",
+    "title": "Templates",
+    "type": "Lesestoff",
+    "path": "material/templates.pdf",
+    "source": "https://www.computerix.info/skripten/templates.pdf",
+    "bytes": 80457,
+    "sha256": "e67b4c5fb19ed3f7656173edac5670e454bb858cede3c417a687125160f5e100"
+  },
+  {
+    "id": "exceptions",
+    "title": "Exceptions",
+    "type": "Lesestoff",
+    "path": "material/exceptions.pdf",
+    "source": "https://www.computerix.info/skripten/exceptions.pdf",
+    "bytes": 106442,
+    "sha256": "5ffb4654fc5b39327b86025c9a7f4c5706388fb2c9c2159c2fc6abce44095b73"
+  },
+  {
+    "id": "strings",
+    "title": "C++-Strings",
+    "type": "Lesestoff",
+    "path": "material/strings.pdf",
+    "source": "https://www.computerix.info/skripten/cpp-strings.pdf",
+    "bytes": 60368,
+    "sha256": "941fae8f8d95f247ff71f438be62d3d1b133d278e3e3a1b75da931d33970397b"
+  },
+  {
+    "id": "copy",
+    "title": "Copy-Konstruktor",
+    "type": "Lesestoff",
+    "path": "material/copy.pdf",
+    "source": "https://www.computerix.info/skripten/copykonstr.pdf",
+    "bytes": 91212,
+    "sha256": "2751b99766c480052b7a563c40b7674a231a99e10b374ca403e1e54f97890f38"
+  },
+  {
+    "id": "array-stats",
+    "title": "Übung 6 · Array-Klasse mit Statistiken",
+    "type": "Aufgabe",
+    "path": "material/array-stats.pdf",
+    "source": "https://www.computerix.info/infprog1/aik8/uebung8.pdf",
+    "bytes": 69585,
+    "sha256": "fad2893a73e46d147d1aec4025b6987bf17fa9c5d1eb67eadea22c82b5e356a4"
+  },
+  {
+    "id": "fraction",
+    "title": "Übung 8 · Bruchrechnen",
+    "type": "Aufgabe",
+    "path": "material/fraction.pdf",
+    "source": "https://www.computerix.info/infprog1/uebung18.pdf",
+    "bytes": 92226,
+    "sha256": "cf8fca9901f05d8f77a65558b49ce05532f9bd67589a3748750af4ffc576c2cd"
+  },
+  {
+    "id": "string-class",
+    "title": "Übung 9 · String-Klasse",
+    "type": "Aufgabe",
+    "path": "material/string-class.pdf",
+    "source": "https://www.computerix.info/aikprog3/uebung12.pdf",
+    "bytes": 75405,
+    "sha256": "e9d6a3cb342040ea78da639fe5d56af24d65ed5c82b2f1a9606663fe68a21836"
+  },
+  {
+    "id": "lotto",
+    "title": "Übung 11 · Beliebig viele Zähler",
+    "type": "Aufgabe",
+    "path": "material/lotto.pdf",
+    "source": "https://www.computerix.info/infprog1/uebung19a.pdf",
+    "bytes": 105862,
+    "sha256": "ba0285d5b0760db41ff5e6598c30fe69fcbe7c2c91d5137fec057d16c6e26d88"
+  },
+  {
+    "id": "measure",
+    "title": "Übung 12 · Messreihen",
+    "type": "Aufgabe",
+    "path": "material/measure.pdf",
+    "source": "https://www.computerix.info/dhge-prog-cpp/messw.pdf",
+    "bytes": 101308,
+    "sha256": "713901542936d45865d6b6db09ce517d8d292402c36574fb900d73ed724f1b1b"
+  },
+  {
+    "id": "adder",
+    "title": "Übung 13 · Addition mit Gedächtnis",
+    "type": "Aufgabe",
+    "path": "material/adder.pdf",
+    "source": "https://www.computerix.info/aikprog3/uebung22.pdf",
+    "bytes": 67026,
+    "sha256": "336d6e6200cf568955df4b3c981cc20bd4fbb153123b63f6c045ae0006de1a76"
+  },
+  {
+    "id": "fraction-x",
+    "title": "Übung 22 · Bruchrechner mit Fehlerprüfung",
+    "type": "Aufgabe",
+    "path": "material/fraction-x.pdf",
+    "source": "https://www.computerix.info/infprog1/uebung22.pdf",
+    "bytes": 57869,
+    "sha256": "8ff36950292c86373003293597170eb8d26fe165b2d9e3e65dbd1d43ddf39396"
+  },
+  {
+    "id": "frequent",
+    "title": "Übung 24 · Template-Funktion häufigstes",
+    "type": "Aufgabe",
+    "path": "material/frequent.pdf",
+    "source": "https://www.computerix.info/aikprog3/uebung23b.pdf",
+    "bytes": 65943,
+    "sha256": "0cdd129d7b3e07d9a2d7505d19686e0332b8758c060612af11071eeb544fa2b0"
+  },
+  {
+    "id": "pairs",
+    "title": "Übung 26 · Template-Klassen Paare und Arrays",
+    "type": "Aufgabe",
+    "path": "material/pairs.pdf",
+    "source": "https://www.computerix.info/aikprog3/uebung23a.pdf",
+    "bytes": 75080,
+    "sha256": "29bb9000f8f6c96f8ba4843452ed37082e01623cec083e8955580b1ac2f9b954"
+  },
+  {
+    "id": "sorted-list",
+    "title": "Algo-Übung 4 · Sortierte Liste",
+    "type": "Aufgabe",
+    "path": "material/sorted-list.pdf",
+    "source": "https://www.computerix.info/dhge-prog-algo/sorted-list.pdf",
+    "bytes": 120393,
+    "sha256": "2eece1cd4a56fbfcb8d10dde42f9811a1f48bac1d66a61d870e282f181a87a3e"
+  },
+  {
+    "id": "tree",
+    "title": "Algo-Übung 9 · Binärer Baum",
+    "type": "Aufgabe",
+    "path": "material/tree.pdf",
+    "source": "https://www.computerix.info/dhge-prog-algo/baum.pdf",
+    "bytes": 263000,
+    "sha256": "07b15e8023a28780315d906accf8bc0deee366d7494d7faf7ab4b83ac833f7e2"
+  },
+  {
+    "id": "knapsack",
+    "title": "Algo-Übung 19 · Rucksack packen",
+    "type": "Aufgabe",
+    "path": "material/knapsack.pdf",
+    "source": "https://www.computerix.info/dhge-prog-c/rucksack.pdf",
+    "bytes": 114237,
+    "sha256": "0313b23bd345d499e5648bf8c0c709f2ba0828f3b95c2b9ecac0bac9203dce73"
+  },
+  {
+    "id": "colors",
+    "title": "Algo-Übung 20 · Graph färben",
+    "type": "Aufgabe",
+    "path": "material/colors.pdf",
+    "source": "https://www.computerix.info/infprog3/angabe-colors.pdf",
+    "bytes": 44409,
+    "sha256": "9c5aa9858b07814b9f64da32669de820bd9778e2ba6f5c575887ca9ea0655284"
   }
 ]

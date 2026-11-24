@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../core.js';
+import {loadCourse} from '../build.mjs';
+import {parseBlock, shown} from '../parse.mjs';
+
+const core = globalThis.CppCore, course = await loadCourse();
+const learn = course.blocks.filter(block => !block.exam);
+const fresh = () => core.createState(course);
+const finish = (state, block, rating = 'sitzt') => {
+  for (const game of core.games(block)) core.record(state, game, true);
+  for (const task of block.tasks) { state.answers[task.id] = 'Antwort'; state.compared[task.id] = true; state.ratings[task.id] = rating; }
+  state.done[block.id] = true;
+};
+
+test('jeder Block lehrt, spielt, übt und hat Lösungen', () => {
+  assert.equal(learn.length, 16);
+  for (const block of learn) {
+    assert.ok(block.minutes >= 60 && block.minutes <= 90, block.id);
+    assert.ok(block.sections.length >= 4, block.id);
+    assert.ok(block.sections.some(section => section.items.some(item => item.type === 'merke')), block.id);
+    assert.ok(block.sections.flatMap(section => section.items).filter(item => item.type === 'code').length >= 4, block.id);
+    for (const task of block.tasks) assert.ok(task.solution && task.checklist.length >= 3 && task.minutes > 0, task.id);
+  }
+});
+test('Probeklausuren haben die Punkte der Checkliste', () => {
+  const totals = course.blocks.filter(block => block.exam).map(block => core.examResult(block, fresh()).max);
+  assert.deepEqual(totals, [187, 240]);
+});
+test('richtige Antworten gelten, falsche nicht', () => {
+  for (const block of course.blocks) for (const game of core.games(block)) {
+    if (game.kind === 'predict') { assert.ok(core.judge(game, ` ${game.answer}\n`)); assert.ok(!core.judge(game, game.answer + '0')); }
+    else if (game.kind === 'gap') { assert.ok(core.judge(game, game.answers.map(list => ' ' + list[0] + ' '))); assert.ok(!core.judge(game, game.answers.map(() => 'falsch!'))); assert.ok(game.answers.every(list => list.every(text => !/^\[|^$/.test(text))), game.id); }
+    else {
+      const right = game.options.findIndex(option => option.right), wrong = game.options.findIndex(option => !option.right);
+      const answer = option => game.kind === 'bug' ? {line: game.line, option} : option;
+      assert.ok(core.judge(game, answer(right))); assert.ok(!core.judge(game, answer(wrong)));
+      if (game.kind === 'bug') assert.ok(!core.judge(game, {line: game.line + 1, option: right}));
+    }
+  }
+});
+test('Wiederholen bringt keine zusätzlichen XP', () => {
+  const state = fresh(), game = core.games(learn[0])[0];
+  core.record(state, game, false);
+  assert.equal(core.training(course, state).length, 1);
+  core.record(state, game, true); core.record(state, game, true);
+  assert.equal(core.xp(course, state), 5);
+  assert.equal(core.training(course, state).length, 0);
+  core.record(state, game, false);
+  assert.equal(core.xp(course, state), 5);
+  assert.equal(core.training(course, state).length, 1);
+});
+test('Abschluss erst nach allen Spielen und verglichenen Pflichtübungen', () => {
+  const state = fresh(), block = learn.find(item => item.tasks.some(task => task.required));
+  for (const game of core.games(block)) core.record(state, game, true);
+  assert.equal(core.progress(block, state).ready, false);
+  for (const task of block.tasks.filter(item => item.required)) { state.answers[task.id] = 'Versuch'; state.compared[task.id] = true; }
+  assert.equal(core.progress(block, state).ready, true);
+  assert.equal(core.stars(block, state), 0);
+  state.done[block.id] = true;
+  assert.equal(core.stars(block, state), 2);
+});
+test('voller Stand erreicht alle XP, Sterne und 100 Prozent', () => {
+  const state = fresh();
+  for (const block of course.blocks) { finish(state, block); for (const task of block.tasks) state.checks[task.id] = task.checklist.map(() => true); }
+  assert.equal(core.xp(course, state), core.maxXp(course));
+  assert.equal(core.rank(course, state).name, 'Klausur-Profi');
+  assert.ok(core.readiness(course, state).every(area => area.percent === 100));
+  assert.ok(course.blocks.every(block => core.stars(block, state) === 3));
+  assert.deepEqual(core.badges(course, state).filter(badge => !badge.earned).map(badge => badge.title), ['Aus Fehlern gelernt']);
+  assert.equal(core.examResult(course.blocks.at(-1), state).grade, 1);
+});
+test('Export und Import erhalten alles', () => {
+  const state = fresh(); finish(state, learn[3], 'wackelt'); state.notes.b04 = '<b>Notiz</b>'; state.exams.p1 = 5; state.active = 'b04';
+  state.updatedAt = new Date().toISOString();
+  const again = core.readExport(JSON.parse(JSON.stringify(core.makeExport(course, state))), course);
+  assert.deepEqual(JSON.parse(JSON.stringify(again)), JSON.parse(JSON.stringify(state)));
+});
+test('fehlerhafte Importe werden abgewiesen, fremde Schlüssel ignoriert', () => {
+  const good = JSON.parse(JSON.stringify(core.makeExport(course, fresh())));
+  for (const change of [p => { p.version = 1; }, p => { p.state.answers = []; }, p => { p.state.answers['b04-u1'] = 5; }, p => { p.state.games['b01-g1'] = {tries: 0}; }, p => { p.state.ratings['b04-u1'] = 'super'; }, p => { p.state.exams.p1 = 'x'; }]) {
+    const bad = structuredClone(good); change(bad);
+    assert.throws(() => core.readExport(bad, course));
+  }
+  assert.throws(() => core.readExport(null, course));
+  const odd = JSON.parse(JSON.stringify(good).replace('"answers":{}', '"answers":{"__proto__":{"x":1},"fremd":"a"}'));
+  assert.deepEqual(Object.keys(core.readExport(odd, course).answers), []);
+});
+test('Archiv liest alte Stände ohne sie zu ändern', () => {
+  const old = {course: {stages: [{id: 'tag-01', title: 'E1', tasks: [{id: 'a', title: 'T', prompt: 'P'}, {id: 'constructor', title: 'X', prompt: 'P'}]}]}, state: {schemaVersion: 1, answers: {a: '<script>'}, notes: {'tag-01': 'N'}}};
+  const before = JSON.stringify(old);
+  assert.deepEqual(core.readArchive(old).map(item => item.answer), ['<script>', 'N']);
+  assert.equal(JSON.stringify(old), before);
+  assert.throws(() => core.readArchive({}));
+});
+test('gemischte Runde bevorzugt offene Fehler', () => {
+  const state = fresh(), games = core.games(learn[0]);
+  games.forEach((game, i) => core.record(state, game, i !== 2));
+  assert.equal(core.mix(course, state, 3, () => .5)[0].game.id, games[2].id);
+});
+test('Parser versteckt Prüfcode und meldet Fehler', () => {
+  assert.equal(shown('a\n//HIDE\nb\n//SHOW\nc'), 'a\nc');
+  assert.throws(() => parseBlock('id: x\n'));
+});
+test('kein sichtbarer Kursinhalt verrät Markierungen', () => {
+  const text = JSON.stringify(course.blocks.map(({checks, ...block}) => block));
+  for (const mark of ['//HIDE', '//SHOW', '//!BUG']) assert.ok(!text.includes(mark), mark);
+});
+test('jeder Punkt der Klausur-Checkliste kommt vor', () => {
+  const text = JSON.stringify(course.blocks.map(({checks, ...block}) => block));
+  for (const topic of ['->', 'Referenz-Returnwert', 'Default', 'Initialisierungsliste', 'Copy-Konstruktor', 'clone', 'Destruktor', 'Get-Methode', 'Klassenweite', '*this', 'rein virtuell', 'Vaterkonstruktor', 'Vater::methode()', 'friend class', 'delete[]', 'Selbstzuweisung', 'Typumwandlung', 'operator[]', 'operator>>', 'operator<<', 'unär', '+=', 'throw', 'cerr', 'template <class T>', 'Array von T', 'C++-Strings', 'Rucksack', 'Geldwechseln', 'Adjazenzmatrix', 'Adjazenzliste', 'balanciert', 'Queue', 'Stack', 'Inorder', '1u <<', 'Zwei Söhne', 'elementweise'].map(item => item.toLowerCase())) assert.ok(text.toLowerCase().includes(topic), topic);
+});

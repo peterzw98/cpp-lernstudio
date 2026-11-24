@@ -4,38 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#173b38">
-  <meta name="description" content="Dein persönliches C++-Lernstudio: zwölf Etappen, vollständige Originalaufgaben und Antworten zum Mitnehmen.">
-  <title>C++ Lernstudio · Schritt für Schritt</title>
+  <meta name="description" content="C++ Lernstudio: Theorieblöcke, Minispiele und Übungen mit Lösungsvergleich.">
+  <title>C++ Lernstudio</title>
   <style>/*STYLES*/</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Lernbereich</a>
   <aside class="sidebar" aria-label="Kursnavigation">
     <a class="brand" href="#" id="brand"><span class="brand-mark">c<span>++</span></span><span>Lernstudio<small>DEIN C++ LERNRAUM</small></span></a>
-    <div class="course-label"><span class="status-dot"></span>Klausurvorbereitung</div>
     <nav class="view-nav" aria-label="Ansichten">
-      <button class="nav-item selected" id="path-view"><span aria-hidden="true">▤</span>Dein Lernpfad<span class="nav-count" id="stage-count">12</span></button>
-      <button class="nav-item" id="materials-view"><span aria-hidden="true">▱</span>Originalmaterialien<span class="nav-count" id="material-count"></span></button>
-      <button class="nav-item" id="questions-button"><span aria-hidden="true">⇄</span>Fragenpakete</button>
+      <button class="nav-item" data-view="home"><span aria-hidden="true">⌂</span>Übersicht</button>
+      <button class="nav-item" data-view="train"><span aria-hidden="true">↻</span>Nochmal üben<span class="nav-count" id="train-count">0</span></button>
+      <button class="nav-item" data-view="trophies"><span aria-hidden="true">★</span>Trophäen<span class="nav-count" id="badge-count"></span></button>
+      <button class="nav-item" data-view="materials"><span aria-hidden="true">▱</span>Originale<span class="nav-count" id="material-count"></span></button>
+      <button class="nav-item" data-view="archive"><span aria-hidden="true">▤</span>Archiv</button>
     </nav>
-    <div class="stage-nav-label">DEINE ETAPPEN <span>IN DEINEM TEMPO</span></div>
-    <nav id="stage-nav" class="stage-nav" aria-label="Lernetappen"></nav>
-    <div class="sidebar-footer"><div class="progress-caption"><span>Dein Fortschritt</span><strong id="course-percent">0 %</strong></div><div class="progress-track"><span id="course-bar"></span></div><p id="course-completed">0 von 12 Etappen abgeschlossen</p><button id="import-button" class="text-button">↥ Lernstand importieren</button></div>
+    <div class="stage-nav-label">LERNBLÖCKE</div>
+    <nav id="stage-nav" class="stage-nav" aria-label="Lernblöcke"></nav>
+    <div class="sidebar-footer"><div class="progress-caption"><span id="rank-name"></span><strong id="xp-label"></strong></div><div class="progress-track"><span id="xp-bar"></span></div><p id="rank-next"></p><button id="import-button" class="text-button">↥ Lernstand importieren</button></div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><div class="breadcrumb">DEIN LERNRAUM <span>/</span> C++</div><div class="topbar-actions"><button class="button button-outline mobile-import" id="import-mobile" aria-label="Lernstand importieren">Importieren ↥</button><span class="save-indicator" id="save-status" role="status"><span class="status-dot"></span>Auf diesem Gerät</span><button class="button button-dark" id="export-button">Für Korrektur exportieren <span aria-hidden="true">↗</span></button></div></header>
+    <header class="topbar"><div class="breadcrumb" id="exam-days"></div><div class="topbar-actions"><button class="button button-outline mobile-import" id="import-mobile">Importieren ↥</button><span class="save-indicator" id="save-status" role="status">Auf diesem Gerät</span><button class="button button-dark" id="export-button">Lernstand sichern <span aria-hidden="true">↓</span></button></div></header>
     <main id="main" tabindex="-1"></main>
-    <footer class="workspace-footer"><span>C++ Lernstudio</span><span>Ein Schritt nach dem anderen. In deinem Tempo.</span></footer>
+    <footer class="workspace-footer"><span>C++ Lernstudio</span><span>Aufgaben und Skripten: Klaus Kusche, computerix.info</span></footer>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
-  <div class="storage-warning" id="storage-warning" role="alert" hidden>Automatisches Speichern ist gerade nicht möglich. Deine Eingaben sind noch geöffnet. Bitte sichere sie über „Für Korrektur exportieren“.</div>
+  <div class="storage-warning" id="storage-warning" role="alert" hidden></div>
   <input type="file" id="import-file" accept=".json,application/json" hidden>
-  <input type="file" id="questions-file" accept=".json,application/json" hidden>
-  <dialog id="questions-dialog" class="export-dialog" aria-labelledby="questions-title"><button class="close-button export-close" id="questions-close" aria-label="Fragenpakete schließen">×</button><div class="export-icon" aria-hidden="true">⇄</div><span class="eyebrow">DEIN LERNPFAD KANN WACHSEN</span><h2 id="questions-title">Neue Fragen. Gleicher Lernraum.</h2><p>Exportiere die Etappen und Fragen als eigenes Paket oder importiere zusätzliche Fragen, die du zum Beispiel hier im Chat bekommst.</p><div class="question-pack-note">Vorhandene Antworten und Original-PDFs bleiben erhalten. Bereits beantwortete Fragen werden nicht durch andere Fragen überschrieben.</div><p id="questions-error" class="import-error" role="alert" hidden></p><button class="button button-dark export-save" id="questions-import">Fragenpaket importieren <span aria-hidden="true">↥</span></button><button class="button button-outline export-save" id="questions-export">Fragen exportieren <span aria-hidden="true">↓</span></button><small>Ein Fragenpaket enthält Lernziele und Fragen, aber keine persönlichen Antworten. Für die Korrektur deiner Antworten nutze „Für Korrektur exportieren“.</small></dialog>
-  <dialog id="pdf-dialog" class="pdf-dialog" aria-labelledby="pdf-title"><div class="dialog-header"><div><span class="eyebrow">VOLLSTÄNDIGES ORIGINAL</span><h2 id="pdf-title"></h2></div><div class="dialog-actions"><button class="button button-light" id="pdf-download">PDF speichern ↓</button><button class="close-button" id="pdf-close" aria-label="PDF schließen">×</button></div></div><div id="pdf-preview" class="pdf-pages" aria-label="Alle Seiten des Originals"></div><div class="dialog-footer"><span>Alle Originalseiten als Leseansicht. Das unveränderte PDF kannst du oben speichern.</span><a id="pdf-source" target="_blank" rel="noopener noreferrer">Quelle auf computerix.info ↗</a></div></dialog>
-  <dialog id="export-dialog" class="export-dialog" aria-labelledby="export-title"><button class="close-button export-close" id="export-close" aria-label="Export schließen">×</button><div class="export-icon" aria-hidden="true">↗</div><span class="eyebrow">DEINE ANTWORTEN ZUM MITNEHMEN</span><h2 id="export-title">Bereit für deine Rückmeldung.</h2><p>Die Datei enthält deine Antworten, die Fragen und sämtliche gespeicherten Original-PDFs.</p><div class="export-summary" id="export-summary"></div><ol><li>Datei speichern.</li><li>Hier im Chat anhängen.</li><li>Zum Beispiel schreiben: „Bitte prüfe meine Antworten und erkläre mir meine Fehler.“</li></ol><button class="button button-dark export-save" id="export-save">Lernstand als Datei speichern <span aria-hidden="true">↓</span></button><small>Mit derselben Datei kannst du deinen Lernstand später wieder importieren. Es wird nichts automatisch versendet.</small></dialog>
-  <noscript><p class="no-script">Bitte öffne diese Datei in einem Browser mit aktiviertem JavaScript, damit du Antworten eingeben und speichern kannst.</p></noscript>
-  <script>/*COURSE*/</script>
+  <input type="file" id="archive-file" accept=".json,application/json" hidden>
+  <dialog id="pdf-dialog" class="pdf-dialog" aria-labelledby="pdf-title"><div class="dialog-header"><div><span class="eyebrow">ORIGINAL</span><h2 id="pdf-title"></h2></div><div class="dialog-actions"><button class="button button-light" id="pdf-download">PDF speichern ↓</button><button class="close-button" id="pdf-close" aria-label="PDF schließen">×</button></div></div><div id="pdf-preview" class="pdf-pages"></div><div class="dialog-footer"><span>Unverändertes Originaldokument</span><a id="pdf-source" target="_blank" rel="noopener noreferrer">Quelle ↗</a></div></dialog>
+  <noscript><p class="no-script">Bitte aktiviere JavaScript, damit die Lernapp funktioniert.</p></noscript>
+  <script id="course-data" type="application/json">/*COURSE*/</script>
   <script id="material-data" type="application/json">/*MATERIALS*/</script>
   <script>/*CORE*/</script>
   <script>/*APP*/</script>
