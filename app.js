@@ -9,7 +9,7 @@
   const inline = text => String(text).split(/`([^`]+)`/).map((part, i) => i % 2 ? `<code>${h(part)}</code>` : h(part)).join('').replace(/(<code>.*?<\/code>)|\*\*((?:<code>.*?<\/code>|[^*])+?)\*\*|\*([^*\s<](?:[^*<]*[^*\s<])?)\*/g, (all, code, strong, em) => code || (strong ? `<strong>${strong}</strong>` : `<em>${em}</em>`));
   const lines = text => String(text).split('\n');
   let state = core.createState(course), view = 'home', storageFailed = false, locked = false;
-  let currentPdf = null, toastTimer, examTimer, knownBadges, knownRank, imported = null, mixRound = null;
+  let currentPdf = null, toastTimer, examTimer, knownBadges, knownRank, imported = null, mixRound = null, catalogOpen = false, catalogOrder = null;
 
   try {
     const saved = localStorage.getItem(KEY);
@@ -43,7 +43,7 @@
   }
   const RANK_ORDER = ['Pointer-Neuling', 'Speicher-Pilot', 'Klassen-Architekt', 'Klausur-Profi'];
   const getBlock = () => course.blocks.find(block => block.id === state.active) || course.blocks[0];
-  const label = block => block.exam ? '★' : String(Number(block.id.slice(1)));
+  const label = block => block.exam ? '★' : block.label || String(Number(block.id.slice(1)));
   const starText = count => '★'.repeat(count) + '☆'.repeat(3 - count);
   function daysLeft() {
     const today = new Date(), exam = new Date(course.examDate + 'T00:00:00');
@@ -62,9 +62,10 @@
     $('train-count').textContent = core.training(course, state).length;
     const badges = core.badges(course, state);
     $('badge-count').textContent = `${badges.filter(badge => badge.earned).length}/${badges.length}`;
+    $('catalog-count').textContent = `${core.questions(course).length - core.openQuestions(course, state).length}/${core.questions(course).length}`;
     $('material-count').textContent = materials.length;
     const days = daysLeft();
-    $('exam-days').textContent = days > 1 ? `NOCH ${days} TAGE BIS ZUR KLAUSUR` : days === 1 ? 'MORGEN IST KLAUSUR' : days === 0 ? 'HEUTE IST KLAUSUR – VIEL ERFOLG!' : 'KLAUSUR GESCHRIEBEN';
+    $('exam-days').textContent = days > 1 ? `NOCH ${days} TAGE BIS ZUR C++-KLAUSUR` : days === 1 ? 'MORGEN IST KLAUSUR' : days === 0 ? 'HEUTE IST KLAUSUR – VIEL ERFOLG!' : 'KLAUSUR GESCHRIEBEN';
     document.querySelectorAll('[data-view]').forEach(button => button.classList.toggle('selected', button.dataset.view === view));
     $('stage-nav').replaceChildren(...course.blocks.map(block => {
       const now = core.progress(block, state), button = document.createElement('button');
@@ -300,6 +301,70 @@
       else { const b = document.createElement('button'); b.className = 'choice'; b.textContent = `Übung: ${task.title} (${state.ratings[task.id]})`; b.addEventListener('click', () => { go('block', block.id); document.getElementById(task.id).scrollIntoView(); }); box.append(b); }
     }
   }
+  const BASIS = {folien: 'Aus den Folien', hergeleitet: 'Aus Folien hergeleitet', fehlt: 'Nicht in den Folien'};
+  function questionCard(item, number) {
+    const card = document.createElement('article');
+    card.className = 'task-card'; card.id = item.id;
+    const entry = () => state.catalog[item.id] || {answer: '', shown: false, rating: null};
+    const save = change => { state.catalog[item.id] = {...entry(), ...change}; persist(); };
+    card.innerHTML = `<div class="task-heading"><span class="task-tag basis-${item.basis}">${BASIS[item.basis]}</span><span class="task-origin">Frage ${number}</span></div><h3>${h(item.q)}</h3><label class="answer-label" for="q-${item.id}">Deine Antwort (Stichworte genügen)</label><textarea id="q-${item.id}" class="answer-input" rows="3"></textarea><div class="task-actions"><button class="button button-dark show">Antwort vergleichen</button><button class="button button-light skip">Weiß ich nicht</button></div><div class="catalog-answer"></div>`;
+    const input = card.querySelector('textarea'), show = card.querySelector('.show'), box = card.querySelector('.catalog-answer');
+    input.value = entry().answer;
+    const sync = () => { show.disabled = input.value.trim().length < 3; };
+    const reveal = () => {
+      const extra = item.extra ? `<div class="extra"><b>${item.basis === 'fehlt' ? 'Ergänzung – steht nicht in Kapitel 1 bis 3' : 'Ergänzung / Hinweis – nicht aus den Folien'}</b><p>${h(item.extra)}</p></div>` : '';
+      box.innerHTML = `${item.points.length ? `<h4>Das steht in den Folien</h4><ul>${item.points.map(point => `<li>${h(point.t)} <span class="source">${h(point.s)}</span></li>`).join('')}</ul>` : '<p><b>In den drei Foliensätzen gibt es dazu keine Antwort.</b></p>'}${extra}<h4>Wie sicher bist du?</h4><div class="ratings"></div>`;
+      for (const [value, text] of [['sitzt', '✓ Sitzt'], ['wackelt', '~ Wackelt'], ['nochmal', '↻ Nochmal']]) {
+        const button = document.createElement('button');
+        button.className = 'choice rating'; button.textContent = text; button.dataset.value = value;
+        button.addEventListener('click', () => { save({rating: value}); mark(); refreshStatus(); });
+        box.querySelector('.ratings').append(button);
+      }
+      const mark = () => box.querySelectorAll('.rating').forEach(button => { const on = entry().rating === button.dataset.value; button.classList.toggle('chosen', on); button.setAttribute('aria-pressed', String(on)); });
+      mark();
+    };
+    input.addEventListener('input', () => { save({answer: input.value}); sync(); });
+    show.addEventListener('click', () => { save({shown: true}); reveal(); });
+    card.querySelector('.skip').addEventListener('click', () => { save({shown: true, rating: entry().rating || 'nochmal'}); reveal(); refreshStatus(); });
+    if (entry().shown && !catalogOrder) reveal();
+    sync();
+    return card;
+  }
+  function renderCatalog() {
+    const all = core.questions(course), numbers = new Map(all.map((item, i) => [item.id, i + 1]));
+    const count = basis => all.filter(item => item.basis === basis).length;
+    $('main').innerHTML = `<section class="stage-header"><div><span class="eyebrow">ZWEITES FACH</span><h1>${h(course.catalog.title)}</h1><p>Nur die ${all.length} Fragen aus dem Katalog. Seitenzahlen meinen die Seite der PDF-Datei. ${count('folien')} Antworten stehen in den Folien, ${count('hergeleitet')} sind daraus hergeleitet, ${count('fehlt')} fehlen dort und sind als Ergänzung markiert.</p><button class="button button-dark" id="quiz">${catalogOrder ? 'Zurück zur Liste' : '🎲 Abfragen (gemischt, offene zuerst)'}</button> ${catalogOrder ? '' : `<button class="button button-light" id="only-open" aria-pressed="${catalogOpen}">${catalogOpen ? 'Alle zeigen' : 'Nur offene zeigen'}</button>`}</div><div class="rank-card"><span>SITZT</span><b id="catalog-done"></b><small>${all.length} Fragen</small></div></section><div id="catalog-list"></div>`;
+    const list = $('catalog-list');
+    refreshStatus = () => { $('catalog-done').textContent = String(all.length - core.openQuestions(course, state).length); };
+    refreshStatus();
+    $('quiz').addEventListener('click', () => {
+      if (catalogOrder) catalogOrder = null;
+      else {
+        const open = new Set(core.openQuestions(course, state).map(item => item.id));
+        catalogOrder = {items: all.map(item => [(open.has(item.id) ? 0 : 1) + Math.random(), item]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]), index: 0};
+      }
+      go('catalog');
+    });
+    $('only-open')?.addEventListener('click', () => { catalogOpen = !catalogOpen; render(); });
+    if (catalogOrder) {
+      const {items, index} = catalogOrder;
+      if (index >= items.length) { list.innerHTML = '<p>Alle Fragen dieser Runde bearbeitet.</p>'; return; }
+      const item = items[index];
+      list.innerHTML = `<p class="eyebrow">${index + 1} VON ${items.length}</p>`;
+      list.append(questionCard(item, numbers.get(item.id)));
+      const next = document.createElement('button');
+      next.className = 'button button-dark'; next.textContent = 'Nächste Frage →';
+      next.addEventListener('click', () => { catalogOrder.index++; go('catalog'); });
+      const row = document.createElement('div'); row.className = 'task-actions'; row.append(next); list.append(row);
+      return;
+    }
+    for (const section of course.catalog.sections) {
+      list.insertAdjacentHTML('beforeend', `<h2 class="part-title">${h(section.title)}</h2>${section.note ? `<p class="muted">${h(section.note)}</p>` : ''}`);
+      const shown = section.questions.filter(item => !catalogOpen || state.catalog[item.id]?.rating !== 'sitzt');
+      for (const item of shown) list.append(questionCard(item, numbers.get(item.id)));
+      if (section.questions.length && !shown.length) list.insertAdjacentHTML('beforeend', '<p class="muted">Hier sitzt alles.</p>');
+    }
+  }
   function renderTrophies() {
     const list = core.badges(course, state);
     $('main').innerHTML = `<section class="stage-header"><div><span class="eyebrow">TROPHÄEN</span><h1>${list.filter(item => item.earned).length} von ${list.length}</h1><p>Keine Serien, keine Strafen: Pausentage kosten nichts.</p></div></section><div class="badge-grid">${list.map(item => `<div class="badge ${item.earned ? 'earned' : ''}"><span aria-hidden="true">${item.icon}</span><b>${h(item.title)}</b><small>${h(item.text)}</small><em>${item.earned ? 'Freigeschaltet' : 'Noch offen'}</em></div>`).join('')}</div>`;
@@ -316,7 +381,7 @@
   }
   function render() {
     clearInterval(examTimer); refreshStatus = () => {};
-    ({home: renderHome, block: renderBlock, train: renderTraining, trophies: renderTrophies, materials: renderMaterials, archive: renderArchive, mix: renderMix})[view]();
+    ({home: renderHome, block: renderBlock, train: renderTraining, trophies: renderTrophies, catalog: renderCatalog, materials: renderMaterials, archive: renderArchive, mix: renderMix})[view]();
     document.querySelectorAll('.recall').forEach(button => button.addEventListener('click', () => { const on = button.parentElement.classList.toggle('covered'); button.setAttribute('aria-pressed', String(on)); button.textContent = on ? 'Code wieder zeigen' : 'Code verdecken und selbst aufsagen'; }));
     document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openPdf(button.dataset.open)));
     updateSide();

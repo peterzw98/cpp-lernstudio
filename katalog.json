@@ -1,0 +1,162 @@
+{
+  "title": "Betriebssystemverwaltung · Fragenkatalog Herbst 2026",
+  "sections": [
+    {
+      "title": "Registerdatenbank",
+      "questions": [
+        {"id": "bs-101", "q": "Erläutern Sie, warum eine Registry nach Windows-Kontext nicht zur Linux-Philosophie passt!", "basis": "hergeleitet",
+          "points": [
+            {"t": "Linux hat keine zentrale Registry, sondern einen traditionell dateibasierten Ansatz: Konfigurationsdateien in globalen Verzeichnissen, z. B. /etc/hostname.", "s": "Kap. 1, S. 35"},
+            {"t": "Konfigurationsdateien sind transparent, einfach zu bearbeiten, leicht zu sichern, gut versionierbar und Unix-kompatibel.", "s": "Kap. 1, S. 42"},
+            {"t": "Die Registry ist das Gegenteil: binär abgelegt, kein direkter Zugriff, spezielle Werkzeuge nötig, weniger transparent.", "s": "Kap. 1, S. 28, 33, 41"},
+            {"t": "Sie schafft eine zentrale Abhängigkeit (Single Point of Failure), während Linux modular aufgebaut ist.", "s": "Kap. 1, S. 33, 41; Kap. 3, S. 47"}
+          ],
+          "extra": "Schlagwort für die Begründung: „Alles ist eine Datei“ – Konfiguration soll lesbarer Text sein, den jedes Werkzeug verarbeiten kann. Dieser Satz steht nicht in den Folien."},
+        {"id": "bs-102", "q": "Welches System lässt sich leichter sichern?", "basis": "folien",
+          "points": [
+            {"t": "Konfigurationsdateien (Linux). „Leicht zu sichern“ ist dort ausdrücklich als Vorteil genannt.", "s": "Kap. 1, S. 42"},
+            {"t": "Sie sind außerdem gut versionierbar; bei der Registry ist Versionskontrolle schwieriger.", "s": "Kap. 1, S. 41, 42"},
+            {"t": "Die Registry liegt binär vor und braucht Werkzeuge wie regedit.exe (Export).", "s": "Kap. 1, S. 28"}
+          ]},
+        {"id": "bs-103", "q": "Welches der beiden Systeme ist besser für große IT-Systeme geeignet? Begründen Sie ihre Antwort!", "basis": "hergeleitet",
+          "points": [
+            {"t": "Für die Registry: zentrale Verwaltung, strukturierte und typisierte Daten, Berechtigungen, API-basierter und effizienter Zugriff.", "s": "Kap. 1, S. 41"},
+            {"t": "Sie lässt sich per PowerShell automatisieren, z. B. Kontrollskripte in Unternehmen und Umsetzen von Richtlinien.", "s": "Kap. 1, S. 29"},
+            {"t": "Konfigurationsdateien haben dagegen unterschiedliche Formate, keine einheitliche API, schwierigeren Parallelzugriff und sind im System verteilt.", "s": "Kap. 1, S. 42"},
+            {"t": "Gegenargumente nennen: Single Point of Failure, systemweite Fehler, Bindung an den lokalen Rechner; Dateien sind transparent und versionierbar.", "s": "Kap. 1, S. 33, 41, 42"}
+          ],
+          "extra": "Die Folien fällen kein Urteil. Nach der Vorteilsliste liegt die Registry nahe; mit Versionierbarkeit lässt sich auch die Gegenposition begründen. Entscheidend ist die Begründung."},
+        {"id": "bs-104", "q": "Warum müssen Dienste neugestartet werden, wenn Einstellungen in Systemdateien geändert wurden?", "basis": "hergeleitet",
+          "points": [
+            {"t": "Dienste und Daemons sind permanente Hintergrundprozesse, sie laufen also während der Änderung weiter.", "s": "Kap. 2, S. 18"},
+            {"t": "Werte aus Konfigurationsdateien müssen erst geparst/übersetzt werden, bevor ein Programm sie verwenden kann.", "s": "Kap. 1, S. 13, 42"}
+          ],
+          "extra": "Der entscheidende Schluss steht nicht in den Folien: Die meisten Dienste lesen ihre Konfiguration nur beim Start und arbeiten danach mit den Werten im Arbeitsspeicher. Erst ein Neustart (oder ein unterstütztes Neuladen) liest die Datei neu ein."},
+        {"id": "bs-105", "q": "Welche ist die kleinste verwendbare Einheit im Registry-Kontext?", "basis": "folien",
+          "points": [
+            {"t": "Die Zelle (cell): Daten/Informationen werden in Zellen abgelegt.", "s": "Kap. 1, S. 19"},
+            {"t": "Einordnung: Hive → Blöcke zu 4096 Byte → Behälter (bin) → Zellen.", "s": "Kap. 1, S. 18, 19"}
+          ],
+          "extra": "Nicht verwechseln: Aus Anwendersicht ist der Eintrag das Name-Wert-Paar (Kap. 1, S. 11). Die Folien bezeichnen keine Einheit wörtlich als „kleinste“."},
+        {"id": "bs-106", "q": "Wo speichern Anwendungen Daten, wenn die Registry nicht verwendet werden soll oder darf?", "basis": "folien",
+          "points": [
+            {"t": "In lokalen Konfigurationsdateien, z. B. .xml.", "s": "Kap. 1, S. 26"},
+            {"t": "Portable Programme: Konfigurationsdateien lokal im Programmverzeichnis.", "s": "Kap. 1, S. 26"},
+            {"t": "%ProgramData% für nicht nutzerbezogene Daten.", "s": "Kap. 1, S. 26"},
+            {"t": "%AppData% für nutzerbezogene Daten.", "s": "Kap. 1, S. 26"}
+          ]},
+        {"id": "bs-107", "q": "Welche Vorteile bietet die Verwendung der binär abgelegten Registry-Daten?", "basis": "folien",
+          "points": [
+            {"t": "Geringerer Speicherbedarf.", "s": "Kap. 1, S. 15"},
+            {"t": "Schnelle Verarbeitung.", "s": "Kap. 1, S. 15"},
+            {"t": "Zum Vergleich: Textinformationen aus INI-Dateien mussten erst geparst/übersetzt werden.", "s": "Kap. 1, S. 13"}
+          ]},
+        {"id": "bs-108", "q": "Aus wie vielen Wurzelknoten besteht die Registry im Regelfall?", "basis": "folien",
+          "points": [
+            {"t": "Fünf Hauptschlüssel, auch Wurzelschlüssel genannt.", "s": "Kap. 1, S. 10, 17"},
+            {"t": "Inhalte: Zuordnung Dateitypen/Anwendungen, Benutzerprofil, Hardwareprofil, lokales System, Profile aller Nutzer.", "s": "Kap. 1, S. 17"}
+          ],
+          "extra": "Namen in derselben Reihenfolge: HKEY_CLASSES_ROOT, HKEY_CURRENT_USER, HKEY_CURRENT_CONFIG, HKEY_LOCAL_MACHINE, HKEY_USERS (als Liste nicht in den Folien). Nicht mit den sieben Dateien von S. 15 verwechseln."},
+        {"id": "bs-109", "q": "Welche Dateien wurden verwendet, bevor die Registry erfunden wurde?", "basis": "folien",
+          "points": [
+            {"t": "INI-Dateien (Initialisierungsdateien), also Konfigurationsdateien in Textform.", "s": "Kap. 1, S. 6, 13"},
+            {"t": "Sie waren im Betriebssystem verstreut und für jedes Programm einzeln abgelegt.", "s": "Kap. 1, S. 13"}
+          ]},
+        {"id": "bs-110", "q": "Welches Verfahren wird verwendet, um innerhalb eines Hives Einträge zu lokalisieren?", "basis": "folien",
+          "points": [
+            {"t": "Zugriff auf Werte durch „Anspringen“.", "s": "Kap. 1, S. 22"},
+            {"t": "Weg laut Grafik: Basisblock → Wurzelschlüssel → Wert-Listen-Zelle bzw. Unterschlüsselliste → Wert-Zelle.", "s": "Kap. 1, S. 22 (Grafik)"}
+          ]}
+      ]
+    },
+    {
+      "title": "Automatisierung und Skripte",
+      "questions": [
+        {"id": "bs-201", "q": "Was bedeutet die Aussage „Die Windows PowerShell arbeitet objektorientiert“?", "basis": "folien",
+          "points": [
+            {"t": "Alles sind Objekte; Cmdlets geben strukturierte Objekte zurück (z. B. Get-Process).", "s": "Kap. 2, S. 27, 29"},
+            {"t": "Die Pipeline | gibt Objekte weiter.", "s": "Kap. 2, S. 27, 29"},
+            {"t": "Dadurch kann man direkt auf Eigenschaften zugreifen: Get-Service | Where-Object {$_.Status -eq \"Stopped\"}.", "s": "Kap. 2, S. 29 (Beispiel)"},
+            {"t": "Cmdlets nach Verb-Substantiv-Schema, Integration mit .NET.", "s": "Kap. 2, S. 27, 28"}
+          ],
+          "extra": "Folie 27 schreibt zum Vergleich „Bash gibt Befehle weiter“. Genauer gibt Bash Text weiter, der erst zerlegt werden muss."},
+        {"id": "bs-202", "q": "Nennen und erklären Sie drei Vorteile von Automatisierung im Betriebssystemumfeld. Geben Sie zu jedem Vorteil ein kurzes Beispiel!", "basis": "folien",
+          "points": [
+            {"t": "Effizienz: Wiederkehrende Aufgaben sind Zeitfresser und laufen automatisch. Beispiel: tägliches Backup um 2 Uhr.", "s": "Kap. 2, S. 8, 12, 38, 41"},
+            {"t": "Fehlervermeidung: weniger menschliche Fehler, weil immer derselbe Ablauf ausgeführt wird. Beispiel: automatische Updates.", "s": "Kap. 2, S. 8, 9, 12"},
+            {"t": "Konsistenz und Nachvollziehbarkeit durch standardisierte Prozesse. Beispiel: Kontrollskripte oder Richtlinien im Unternehmen.", "s": "Kap. 2, S. 9, 12; Kap. 1, S. 29"}
+          ],
+          "extra": "Vierter Vorteil laut Folie: Skalierbarkeit (Kap. 2, S. 12). Die Zuordnung der Beispiele zu den Vorteilen ist von mir, die Beispiele selbst stehen in den Folien."},
+        {"id": "bs-203", "q": "Welcher Datentyp wird in bash-Skripten für Variablen verwendet?", "basis": "folien",
+          "points": [{"t": "String: Es gibt keine Typisierung, alles sind Strings.", "s": "Kap. 2, S. 23"}]},
+        {"id": "bs-204", "q": "Warum sollen Passwörter und Pfade in Textform nicht Bestandteil eines Skripts sein?", "basis": "hergeleitet",
+          "points": [
+            {"t": "Ein Skript ist eine Textdatei mit Befehlen. Wer sie lesen kann, sieht auch ein Passwort darin.", "s": "Kap. 2, S. 13 (Textdatei; Schluss hergeleitet)"},
+            {"t": "Regel: keine Passwörter im Klartext, keine Klartextdaten, Logging ohne vertrauliche Inhalte.", "s": "Kap. 2, S. 52, 55"},
+            {"t": "Stattdessen: Umgebungsvariablen oder Passwortverwaltung (pass, secret-tool, Windows Credential Manager).", "s": "Kap. 2, S. 52"},
+            {"t": "Pfade gehören zu den häufigen Fehlerursachen.", "s": "Kap. 2, S. 46"}
+          ],
+          "extra": "Zu Pfaden liefern die Folien keine direkte Begründung. Üblich: Feste Pfade gelten nur auf bestimmten Rechnern und verraten Systemaufbau; besser als Parameter oder Variable. Achtung: Für Cron empfehlen die Folien ausdrücklich absolute Pfade (Kap. 2, S. 38, 46)."}
+      ]
+    },
+    {
+      "title": "Paket- und Softwareverwaltung",
+      "questions": [
+        {"id": "bs-301", "q": "Welche drei Hauptziele werden in der modernen Paketverwaltung verfolgt?", "basis": "hergeleitet",
+          "points": [
+            {"t": "Einheitliche Installationsprozesse", "s": "Kap. 3, S. 5"},
+            {"t": "Nachvollziehbarkeit & Reproduzierbarkeit", "s": "Kap. 3, S. 5"},
+            {"t": "Sicherheitsprüfung & Vertrauensketten", "s": "Kap. 3, S. 5"},
+            {"t": "Automatisierung & Integration", "s": "Kap. 3, S. 5"}
+          ],
+          "extra": "Die Frage verlangt drei, die Folie „Ziele der Paketverwaltung“ nennt vier. Welche drei gemeint sind, ist nicht erkennbar: lerne alle vier und frag im Zweifel nach. Folie 4 fasst „Automatisierung & Konsistenz“ zusammen."},
+        {"id": "bs-302", "q": "Welche Bestandteile bilden die doppelte Schutzschicht von Softwarepaketen?", "basis": "hergeleitet",
+          "points": [
+            {"t": "Digitale Signatur (GPG) und Prüfsumme (SHA256).", "s": "Kap. 3, S. 31; Prüfsummen: Kap. 2, S. 54"},
+            {"t": "Dazu die Regel: keine Installation ohne Validierung.", "s": "Kap. 3, S. 31"}
+          ],
+          "extra": "Den Ausdruck „doppelte Schutzschicht“ gibt es in den Folien nicht; GPG + SHA256 ist die naheliegende Zuordnung. Signatur: Echtheit der Herkunft. Prüfsumme: Inhalt unverändert."},
+        {"id": "bs-303", "q": "Paketmanager arbeiten transaktional. Was heißt das?", "basis": "hergeleitet",
+          "points": [
+            {"t": "dnf wird mit Transaktionssicherheit beschrieben, Updates mit Rollback-Mechanismen.", "s": "Kap. 3, S. 25, 34"},
+            {"t": "Das Prinzip erklärt Kapitel 1 an der Registry: Einzeltransaktionen werden zusammengefasst, sind atomar und können im Fehlerfall zurückgerollt werden.", "s": "Kap. 1, S. 32"}
+          ],
+          "extra": "Für Paketmanager: Eine Installation gelingt ganz oder gar nicht. Schlägt ein Schritt fehl, soll kein halb installierter Zustand bleiben. Die Definition steht so nicht in Kapitel 3; nicht jeder Paketmanager beherrscht volles Zurückrollen."},
+        {"id": "bs-304", "q": "Beschreiben Sie die vier wesentlichen Komponenten eines Softwarepakets (z. B. RPM oder Deb)", "basis": "folien",
+          "points": [
+            {"t": "Binärdaten & Ressourcen", "s": "Kap. 3, S. 16"},
+            {"t": "Konfigurationsdateien", "s": "Kap. 3, S. 16"},
+            {"t": "Metadaten: z. B. Name, Version, Architektur, Abhängigkeiten (.spec, control); optional Skripte vor/nach der Installation.", "s": "Kap. 3, S. 16, 36"},
+            {"t": "Digitale Signatur zur Prüfung vor der Installation (GPG, SHA256).", "s": "Kap. 3, S. 16, 31"}
+          ],
+          "extra": "Zur Beschreibung der ersten beiden: Binärdaten & Ressourcen sind Programm, Bibliotheken und Hilfsdateien; Konfigurationsdateien enthalten die Voreinstellungen. Die Folie nennt nur die Begriffe."},
+        {"id": "bs-305", "q": "Welche Bestandteile sichern die Vertrauenskette zwischen Client und Repository?", "basis": "folien",
+          "points": [
+            {"t": "Digitale Signaturen (GPG, SHA256), keine Installation ohne Validierung", "s": "Kap. 3, S. 31"},
+            {"t": "Trusted Keys / Keyrings", "s": "Kap. 3, S. 32"},
+            {"t": "HTTPS- und TLS-Verbindungen", "s": "Kap. 3, S. 32"},
+            {"t": "Revocation Lists bei kompromittierten Schlüsseln", "s": "Kap. 3, S. 32"}
+          ]},
+        {"id": "bs-306", "q": "Erläutern Sie den Begriff „Rolling Release“!", "basis": "fehlt", "points": [],
+          "extra": "Software wird laufend in kleinen Schritten aktualisiert, statt in großen nummerierten Versionen zu erscheinen. Man installiert einmal und bleibt durch Updates aktuell (z. B. Arch Linux). Vorteil: immer aktuelle Software. Nachteil: höheres Risiko durch häufige Änderungen. In den Folien kommen nur Stable/Testing/Unstable vor (Kap. 3, S. 17)."}
+      ]
+    },
+    {"title": "Netzwerkverwaltung", "questions": [], "note": "Der Katalog enthält zu diesem Abschnitt keine Fragen."},
+    {
+      "title": "Betriebssystemverwaltung",
+      "note": "Zu diesem Abschnitt gibt es in Kapitel 1 bis 3 keine Folien. Schick mir das passende Kapitel, dann ersetze ich die Ergänzungen.",
+      "questions": [
+        {"id": "bs-501", "q": "Wie gehen Sie bei einer „Binary-Search“ vor?", "basis": "fehlt", "points": [],
+          "extra": "Suchbereich halbieren: in der Mitte prüfen, die Hälfte ohne Treffer bzw. ohne Fehler ausschließen, mit der anderen wiederholen. Zur Fehlersuche: Komponenten oder Änderungen zur Hälfte deaktivieren, testen, in der fehlerhaften Hälfte weitermachen, bis die Ursache feststeht. Beim Suchen in Daten müssen diese sortiert sein."},
+        {"id": "bs-502", "q": "Welche Aufgabe hat der „Chaos-Monkey“? Zu welcher Strategie zählt er?", "basis": "fehlt", "points": [],
+          "extra": "Er schaltet absichtlich und zufällig Instanzen oder Dienste im laufenden Betrieb ab, um zu prüfen, ob das Gesamtsystem Ausfälle verkraftet. Er stammt von Netflix und zählt zum Chaos Engineering."},
+        {"id": "bs-503", "q": "Welche vier Fehlertypen können in einem Betriebssystem auftreten? Welche bekommen Sie praktisch nicht mit?", "basis": "fehlt", "points": [],
+          "extra": "Offen: Es gibt mehrere Einteilungen, und ohne Folie ist nicht erkennbar, welche vier gemeint sind. Verbreitet ist permanent / intermittierend / transient; transiente Fehler verschwinden von selbst und bleiben oft unbemerkt. Das ist keine vollständige Antwort – bitte Mitschrift oder Dozent fragen."},
+        {"id": "bs-504", "q": "Erläutern Sie den Begriff „Graceful Degradation“!", "basis": "fehlt", "points": [],
+          "extra": "Fällt ein Teil aus oder ist das System überlastet, läuft es mit eingeschränkter Funktion weiter, statt komplett auszufallen. Beispiel: Ein Shop zeigt keine Empfehlungen mehr an, Bestellen funktioniert aber weiter."},
+        {"id": "bs-505", "q": "An welcher Stele werden Canary-Requests verwendet? Was passiert dabei?", "basis": "fehlt", "points": [],
+          "extra": "Bei Anfragen, die an sehr viele Server verteilt würden: Die Anfrage geht zuerst an einen oder zwei Server. Erst wenn diese erfolgreich antworten, geht sie an die übrigen. So legt eine fehlerhafte Anfrage nicht alle lahm. Nicht mit Canary Releases verwechseln, bei denen eine neue Version zuerst wenige Nutzer erhalten. (Schreibweise „Stele“ wie im Katalog.)"}
+      ]
+    }
+  ]
+}

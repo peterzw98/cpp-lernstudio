@@ -3,8 +3,11 @@ globalThis.CppCore = (() => {
   const FORMAT = 'cpp-lernstudio', VERSION = 2, RATINGS = ['sitzt', 'wackelt', 'nochmal'];
   const games = block => block.sections.flatMap(section => section.items.filter(item => item.type === 'game'));
   const dict = () => Object.create(null);
+  const questions = course => course.catalog.sections.flatMap(section => section.questions);
+  // Offene Katalogfragen: noch nie gesehen oder nicht sicher.
+  const openQuestions = (course, state) => questions(course).filter(item => state.catalog[item.id]?.rating !== 'sitzt');
   function createState(course) {
-    return {schemaVersion: VERSION, active: course.blocks[0].id, games: dict(), answers: dict(), compared: dict(), ratings: dict(), checks: dict(), done: dict(), notes: dict(), exams: dict(), updatedAt: null};
+    return {schemaVersion: VERSION, active: course.blocks[0].id, games: dict(), answers: dict(), compared: dict(), ratings: dict(), checks: dict(), done: dict(), notes: dict(), exams: dict(), catalog: dict(), updatedAt: null};
   }
   function validateState(input, course) {
     if (!input || input.schemaVersion !== VERSION) throw new Error('Dieser Lernstand hat ein unbekanntes Format.');
@@ -34,6 +37,16 @@ globalThis.CppCore = (() => {
           need(Array.isArray(list) && list.length <= 60);
           state.checks[task.id] = task.checklist.map((_, i) => list[i] === true);
         }
+      }
+    }
+    // Ältere Stände kennen den Fragenkatalog noch nicht.
+    if (input.catalog !== undefined) {
+      need(input.catalog && typeof input.catalog === 'object' && !Array.isArray(input.catalog));
+      for (const item of questions(course)) if (Object.hasOwn(input.catalog, item.id)) {
+        const entry = input.catalog[item.id];
+        need(entry && typeof entry === 'object');
+        state.catalog[item.id] = {answer: text(entry.answer, 50000), shown: flag(entry.shown), rating: entry.rating ?? null};
+        need(entry.rating == null || RATINGS.includes(entry.rating));
       }
     }
     if (course.blocks.some(block => block.id === input.active)) state.active = input.active;
@@ -143,8 +156,8 @@ globalThis.CppCore = (() => {
     ].map(([icon, title, text, earned]) => ({icon, title, text, earned}));
   }
   function makeExport(course, state, now = new Date().toISOString()) {
-    const questions = course.blocks.flatMap(block => block.tasks.map(task => ({id: task.id, block: block.title, title: task.title, prompt: task.prompt})));
-    return {format: FORMAT, version: VERSION, exportedAt: now, hinweis: 'Antworten sind ungeprüft; Punkte und Sterne sind Selbsteinschätzung.', questions, state: validateState(state, course)};
+    const asked = course.blocks.flatMap(block => block.tasks.map(task => ({id: task.id, block: block.title, title: task.title, prompt: task.prompt}))).concat(questions(course).map(item => ({id: item.id, block: course.catalog.title, prompt: item.q})));
+    return {format: FORMAT, version: VERSION, exportedAt: now, hinweis: 'Antworten sind ungeprüft; Punkte und Sterne sind Selbsteinschätzung.', questions: asked, state: validateState(state, course)};
   }
   function readExport(payload, course) {
     if (!payload || payload.format !== FORMAT || payload.version !== VERSION) throw new Error('Bitte wähle einen Export dieser App-Version. Ältere Exporte kannst du im Archiv öffnen.');
@@ -166,5 +179,5 @@ globalThis.CppCore = (() => {
     }
     return list;
   }
-  return {games, createState, validateState, judge, record, hasAnswer, taskDone, progress, stars, xp, maxXp, rank, training, mix, points, examResult, readiness, badges, makeExport, readExport, readArchive};
+  return {games, questions, openQuestions, createState, validateState, judge, record, hasAnswer, taskDone, progress, stars, xp, maxXp, rank, training, mix, points, examResult, readiness, badges, makeExport, readExport, readArchive};
 })();

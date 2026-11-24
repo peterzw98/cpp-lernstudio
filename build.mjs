@@ -20,9 +20,9 @@ export async function loadCourse() {
     originals[name] = {source: sources[name], code: await read('material/loesungen/' + name)};
   }
   return {
-    version: 2, examDate: '2026-12-19', originals, blocks,
+    version: 2, examDate: '2026-12-19', originals, blocks, catalog: JSON.parse(await read('katalog.json')),
     areas: [
-      {title: 'Operatoren & dynamische Daten', points: 75, blocks: ['b01', 'b02', 'b04', 'b05', 'b06', 'b07', 'b08', 'b13']},
+      {title: 'Operatoren & dynamische Daten', points: 75, blocks: ['b01', 'b02', 'b04', 'b05', 'b06', 'b07', 'b07b', 'b08', 'b13']},
       {title: 'Vererbung & Listen', points: 112, blocks: ['b01', 'b02', 'b03', 'b04', 'b09', 'b10', 'b11', 'b12', 'b13']},
       {title: 'Backtracking', points: 28, blocks: ['b15', 'b16']},
       {title: 'Bäume & Templates', points: 25, blocks: ['b13', 'b14']}
