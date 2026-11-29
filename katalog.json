@@ -128,7 +128,7 @@
     },
     {
       "title": "Netzwerkverwaltung",
-      "note": "Zu diesem Abschnitt gibt es in Kapitel 1 bis 3 keine Folien. Schick mir das passende Kapitel, dann ersetze ich die Ergänzungen.",
+      "note": "Zu diesem Abschnitt gibt es in Kapitel 1, 2, 3 und 5 keine Folien. Schick mir das passende Kapitel, dann ersetze ich die Ergänzungen.",
       "questions": [
         {"id": "bs-401", "q": "Welche Entscheidungen müssen Sie bei der Planung eines Netzwerksystems treffen?", "basis": "fehlt", "points": [],
           "extra": "Typische Planungsentscheidungen: Topologie und Hierarchie (z. B. Core/Distribution/Access), Adressierung und Segmentierung (IP-Plan, VLANs), Hardware und Verkabelung, Redundanz und Ausfallsicherheit, Sicherheitskonzept (Firewalls, Zugriffsrechte), Management und Überwachung (z. B. SNMP), Kapazität/Skalierbarkeit sowie Budget."},
@@ -150,18 +150,45 @@
     },
     {
       "title": "Betriebssystemverwaltung",
-      "note": "Zu diesem Abschnitt gibt es in Kapitel 1 bis 3 keine Folien. Schick mir das passende Kapitel, dann ersetze ich die Ergänzungen.",
       "questions": [
-        {"id": "bs-501", "q": "Wie gehen Sie bei einer „Binary-Search“ vor?", "basis": "fehlt", "points": [],
-          "extra": "Suchbereich halbieren: in der Mitte prüfen, die Hälfte ohne Treffer bzw. ohne Fehler ausschließen, mit der anderen wiederholen. Zur Fehlersuche: Komponenten oder Änderungen zur Hälfte deaktivieren, testen, in der fehlerhaften Hälfte weitermachen, bis die Ursache feststeht. Beim Suchen in Daten müssen diese sortiert sein."},
-        {"id": "bs-502", "q": "Welche Aufgabe hat der „Chaos-Monkey“? Zu welcher Strategie zählt er?", "basis": "fehlt", "points": [],
-          "extra": "Er schaltet absichtlich und zufällig Instanzen oder Dienste im laufenden Betrieb ab, um zu prüfen, ob das Gesamtsystem Ausfälle verkraftet. Er stammt von Netflix und zählt zum Chaos Engineering."},
-        {"id": "bs-503", "q": "Welche vier Fehlertypen können in einem Betriebssystem auftreten? Welche bekommen Sie praktisch nicht mit?", "basis": "fehlt", "points": [],
-          "extra": "Offen: Es gibt mehrere Einteilungen, und ohne Folie ist nicht erkennbar, welche vier gemeint sind. Verbreitet ist permanent / intermittierend / transient; transiente Fehler verschwinden von selbst und bleiben oft unbemerkt. Das ist keine vollständige Antwort – bitte Mitschrift oder Dozent fragen."},
-        {"id": "bs-504", "q": "Erläutern Sie den Begriff „Graceful Degradation“!", "basis": "fehlt", "points": [],
-          "extra": "Fällt ein Teil aus oder ist das System überlastet, läuft es mit eingeschränkter Funktion weiter, statt komplett auszufallen. Beispiel: Ein Shop zeigt keine Empfehlungen mehr an, Bestellen funktioniert aber weiter."},
-        {"id": "bs-505", "q": "An welcher Stele werden Canary-Requests verwendet? Was passiert dabei?", "basis": "fehlt", "points": [],
-          "extra": "Bei Anfragen, die an sehr viele Server verteilt würden: Die Anfrage geht zuerst an einen oder zwei Server. Erst wenn diese erfolgreich antworten, geht sie an die übrigen. So legt eine fehlerhafte Anfrage nicht alle lahm. Nicht mit Canary Releases verwechseln, bei denen eine neue Version zuerst wenige Nutzer erhalten. (Schreibweise „Stele“ wie im Katalog.)"}
+        {"id": "bs-501", "q": "Wie gehen Sie bei einer „Binary-Search“ vor?", "basis": "folien",
+          "points": [
+            {"t": "Binary Search ist eine der Denkstrategien der OS-Diagnose: Komponenten isolieren.", "s": "Kap. 5, S. 4, 10"},
+            {"t": "Den Fehler systematisch eingrenzen nach Netzwerk vs. Applikation vs. Storage vs. Kernel.", "s": "Kap. 5, S. 10"},
+            {"t": "Dienst für Dienst abschalten bzw. umleiten und prüfen, ob der Fehler bleibt.", "s": "Kap. 5, S. 10"},
+            {"t": "Mit Canary-Requests und Health Checks prüfen, welcher Teil noch funktioniert.", "s": "Kap. 5, S. 10"}
+          ],
+          "extra": "Das Prinzip dahinter: Mit jedem Test wird ungefähr die Hälfte der möglichen Ursachen ausgeschlossen, bis eine Komponente übrig bleibt. Das Wort „halbieren“ steht nicht auf der Folie."},
+        {"id": "bs-502", "q": "Welche Aufgabe hat der „Chaos-Monkey“? Zu welcher Strategie zählt er?", "basis": "folien",
+          "points": [
+            {"t": "Der Chaos Monkey bricht Systeme absichtlich, z. B. indem er Dienste oder Instanzen im laufenden Betrieb abschaltet.", "s": "Kap. 5, S. 13"},
+            {"t": "Dann wird das Verhalten beobachtet, um Schwachstellen zu finden.", "s": "Kap. 5, S. 13"},
+            {"t": "Lernen durch Experimente, nicht durch Monitoring.", "s": "Kap. 5, S. 13"},
+            {"t": "Er zählt zur Strategie Chaos Engineering, also zum kontrollierten Chaos, z. B. I/O-Chaos oder Netzwerkchaos.", "s": "Kap. 5, S. 12, 13, 14"}
+          ],
+          "extra": "Der Chaos Monkey stammt von Netflix. Das steht nicht auf der Folie."},
+        {"id": "bs-503", "q": "Welche vier Fehlertypen können in einem Betriebssystem auftreten? Welche bekommen Sie praktisch nicht mit?", "basis": "hergeleitet",
+          "points": [
+            {"t": "Fail-Silent: keine sichtbaren Symptome.", "s": "Kap. 5, S. 2, 3"},
+            {"t": "Fail-Loud: klare Fehlermeldung.", "s": "Kap. 5, S. 3"},
+            {"t": "Fail-Slow: unerklärlich langsame Reaktion.", "s": "Kap. 5, S. 3"},
+            {"t": "Fail-Weird: zufälliges, falsches Verhalten.", "s": "Kap. 5, S. 3"}
+          ],
+          "extra": "Praktisch nicht mit bekommt man Fail-Silent, weil es keine sichtbaren Symptome gibt. Die Folie heißt „Fehler-Archetypen“. Wer „nicht mitbekommen“ weiter fasst, kann auch Fail-Slow nennen, weil es oft lange unbemerkt bleibt. Diese Zuordnung steht nicht auf der Folie."},
+        {"id": "bs-504", "q": "Erläutern Sie den Begriff „Graceful Degradation“!", "basis": "folien",
+          "points": [
+            {"t": "Das System versagt kontrolliert, nicht abrupt.", "s": "Kap. 5, S. 15"},
+            {"t": "Funktionen werden reduziert, das Gesamtsystem bleibt verfügbar.", "s": "Kap. 5, S. 15"},
+            {"t": "OS und Anwendungen versuchen, die Stabilität zu wahren.", "s": "Kap. 5, S. 15"},
+            {"t": "Das setzt eine robuste Architektur für kritische Dienste voraus; Thema im Chaos Engineering.", "s": "Kap. 5, S. 15"}
+          ],
+          "extra": "Beispiel, das nicht auf der Folie steht: Ein Shop zeigt keine Empfehlungen mehr an, Bestellen funktioniert aber weiter."},
+        {"id": "bs-505", "q": "An welcher Stele werden Canary-Requests verwendet? Was passiert dabei?", "basis": "hergeleitet",
+          "points": [
+            {"t": "Bei der Binary-Search-Diagnose, also bei den Diagnosestrategien, zusammen mit Health Checks.", "s": "Kap. 5, S. 10"},
+            {"t": "Ziel dort: Komponenten isolieren und Netzwerk, Applikation, Storage und Kernel voneinander abgrenzen.", "s": "Kap. 5, S. 10"}
+          ],
+          "extra": "Was dabei passiert, steht nicht auf der Folie: Eine harmlose Test-Anfrage (der „Kanarienvogel“) wird gezielt an eine Komponente oder einen Dienst geschickt. Kommt eine korrekte Antwort, funktioniert dieser Teil; bleibt sie aus oder ist falsch, liegt der Fehler dort oder davor. Nicht mit Canary Releases verwechseln, bei denen eine neue Version zuerst an wenige Nutzer geht."}
       ]
     }
   ]

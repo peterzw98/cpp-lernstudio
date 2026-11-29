@@ -118,7 +118,7 @@ test('Fragenkatalog: alle 31 Fragen mit Quelle oder klarer Kennzeichnung', () =>
   for (const item of all) {
     assert.ok(['folien', 'hergeleitet', 'fehlt'].includes(item.basis), item.id);
     if (item.basis === 'fehlt') assert.ok(!item.points.length && item.extra, item.id);
-    else assert.ok(item.points.length && item.points.every(point => /Kap\. [123], S\. \d+/.test(point.s)), item.id);
+    else assert.ok(item.points.length && item.points.every(point => /Kap\. [1235], S\. \d+/.test(point.s)), item.id);
     if (item.basis === 'hergeleitet') assert.ok(item.extra, item.id);
   }
 });
