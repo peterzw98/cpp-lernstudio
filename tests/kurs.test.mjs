@@ -110,11 +110,11 @@ test('jeder Punkt der Klausur-Checkliste kommt vor', () => {
   const text = JSON.stringify(course.blocks.map(({checks, ...block}) => block));
   for (const topic of ['->', 'Referenz-Returnwert', 'Default', 'Initialisierungsliste', 'Copy-Konstruktor', 'clone', 'Destruktor', 'Get-Methode', 'Klassenweite', '*this', 'rein virtuell', 'Vaterkonstruktor', 'Vater::methode()', 'friend class', 'delete[]', 'Selbstzuweisung', 'Typumwandlung', 'operator[]', 'operator>>', 'operator<<', 'unär', '+=', 'throw', 'cerr', 'template <class T>', 'Array von T', 'C++-Strings', 'Rucksack', 'Geldwechseln', 'Adjazenzmatrix', 'Adjazenzliste', 'balanciert', 'Queue', 'Stack', 'Inorder', '1u <<', 'Zwei Söhne', 'elementweise'].map(item => item.toLowerCase())) assert.ok(text.toLowerCase().includes(topic), topic);
 });
-test('Fragenkatalog: alle 25 Fragen mit Quelle oder klarer Kennzeichnung', () => {
+test('Fragenkatalog: alle 31 Fragen mit Quelle oder klarer Kennzeichnung', () => {
   const all = core.questions(course);
-  assert.equal(all.length, 25);
-  assert.equal(new Set(all.map(item => item.id)).size, 25);
-  assert.deepEqual(course.catalog.sections.map(section => section.questions.length), [10, 4, 6, 0, 5]);
+  assert.equal(all.length, 31);
+  assert.equal(new Set(all.map(item => item.id)).size, 31);
+  assert.deepEqual(course.catalog.sections.map(section => section.questions.length), [8, 4, 6, 8, 5]);
   for (const item of all) {
     assert.ok(['folien', 'hergeleitet', 'fehlt'].includes(item.basis), item.id);
     if (item.basis === 'fehlt') assert.ok(!item.points.length && item.extra, item.id);
@@ -124,12 +124,12 @@ test('Fragenkatalog: alle 25 Fragen mit Quelle oder klarer Kennzeichnung', () =>
 });
 test('Katalogstand überlebt Export; alte Stände ohne Katalog bleiben lesbar', () => {
   const state = fresh();
-  state.catalog['bs-101'] = {answer: '<b>x</b>', shown: true, rating: 'sitzt'};
+  state.catalog['bs-104'] = {answer: '<b>x</b>', shown: true, rating: 'sitzt'};
   const payload = JSON.parse(JSON.stringify(core.makeExport(course, state)));
-  assert.equal(core.readExport(payload, course).catalog['bs-101'].answer, '<b>x</b>');
-  assert.equal(core.openQuestions(course, core.readExport(payload, course)).length, 24);
+  assert.equal(core.readExport(payload, course).catalog['bs-104'].answer, '<b>x</b>');
+  assert.equal(core.openQuestions(course, core.readExport(payload, course)).length, 30);
   delete payload.state.catalog;
   assert.deepEqual(Object.keys(core.readExport(payload, course).catalog), []);
-  payload.state.catalog = {'bs-101': {answer: 5, shown: true, rating: null}};
+  payload.state.catalog = {'bs-104': {answer: 5, shown: true, rating: null}};
   assert.throws(() => core.readExport(payload, course));
 });
