@@ -19,8 +19,16 @@ export async function loadCourse() {
     assert.ok(sources[name], `Fehlende Originallösung ${name}`);
     originals[name] = {source: sources[name], code: await read('material/loesungen/' + name)};
   }
+  const catalog = JSON.parse(await read('katalog.json'));
+  for (const item of catalog.sections.flatMap(section => section.questions)) {
+    if (!item.figures) continue;
+    item.figures = await Promise.all(item.figures.map(async ({file, alt, source}) => {
+      const bytes = await readFile(path.join(root, 'material/bs-abbildungen', file));
+      return {alt, source, src: 'data:image/webp;base64,' + bytes.toString('base64')};
+    }));
+  }
   return {
-    version: 2, examDate: '2026-12-19', originals, blocks, catalog: JSON.parse(await read('katalog.json')),
+    version: 2, examDate: '2026-12-19', originals, blocks, catalog,
     areas: [
       {title: 'Operatoren & dynamische Daten', points: 75, blocks: ['b01', 'b02', 'b04', 'b05', 'b06', 'b07', 'b07b', 'b08', 'b13']},
       {title: 'Vererbung & Listen', points: 112, blocks: ['b01', 'b02', 'b03', 'b04', 'b09', 'b10', 'b11', 'b12', 'b13']},

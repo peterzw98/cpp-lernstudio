@@ -11,6 +11,7 @@
             {"t": "Alternativ lokale Konfigurationsdateien (z. B. .xml); portable Programme legen sie im eigenen Programmverzeichnis ab.", "s": "Kap. 1, S. 26"}
           ]},
         {"id": "bs-111", "q": "In welchem Dateiformat werden Registry-Dateien gespeichert?", "basis": "folien",
+          "figures": [{"file": "registry-hive.webp", "alt": "Aufbau einer Hive-Datei mit Basisblock, weiteren Blöcken und leerem Behälter", "source": "Kap. 1, S. 20"}],
           "points": [
             {"t": "Binär: Die Registry-Informationen werden in Binärform gespeichert, nicht als Text wie bei INI-Dateien.", "s": "Kap. 1, S. 15, 28"},
             {"t": "Die Dateien heißen Hives (i. d. R. sieben: sechs Systemdateien, eine Benutzerdatei).", "s": "Kap. 1, S. 15, 18"},
@@ -23,12 +24,14 @@
             {"t": "Sie waren im Betriebssystem verstreut und für jedes Programm einzeln abgelegt.", "s": "Kap. 1, S. 13"}
           ]},
         {"id": "bs-108", "q": "Aus wie vielen Wurzelknoten besteht die Registry im Regelfall?", "basis": "folien",
+          "figures": [{"file": "registry-wurzelschluessel.webp", "alt": "Baumansicht des Windows-Registrierungs-Editors mit den fünf Hauptschlüsseln", "source": "Kap. 1, S. 17"}],
           "points": [
             {"t": "Fünf Hauptschlüssel, auch Wurzelschlüssel genannt.", "s": "Kap. 1, S. 10, 17"},
             {"t": "Inhalte: Zuordnung Dateitypen/Anwendungen, Benutzerprofil, Hardwareprofil, lokales System, Profile aller Nutzer.", "s": "Kap. 1, S. 17"}
           ],
           "extra": "Namen in derselben Reihenfolge: HKEY_CLASSES_ROOT, HKEY_CURRENT_USER, HKEY_CURRENT_CONFIG, HKEY_LOCAL_MACHINE, HKEY_USERS (als Liste nicht in den Folien). Nicht mit den sieben Dateien von S. 15 verwechseln."},
         {"id": "bs-110", "q": "Welches Verfahren wird verwendet, um innerhalb der Registry-Dateien Einträge zu lokalisieren?", "basis": "folien",
+          "figures": [{"file": "registry-anspringen.webp", "alt": "Zugriff vom Basisblock über den Wurzelschlüssel und die Listen bis zu den Wert-Zellen", "source": "Kap. 1, S. 22"}],
           "points": [
             {"t": "Zugriff auf Werte durch „Anspringen“.", "s": "Kap. 1, S. 22"},
             {"t": "Weg laut Grafik: Basisblock → Wurzelschlüssel → Wert-Listen-Zelle bzw. Unterschlüsselliste → Wert-Zelle.", "s": "Kap. 1, S. 22 (Grafik)"}
@@ -40,6 +43,7 @@
           ],
           "extra": "Der entscheidende Schluss steht nicht in den Folien: Die meisten Dienste lesen ihre Konfiguration nur beim Start und arbeiten danach mit den Werten im Arbeitsspeicher. Erst ein Neustart (oder ein unterstütztes Neuladen) liest die Datei neu ein."},
         {"id": "bs-105", "q": "Welche ist die kleinste verwendbare Einheit im Registry-Kontext?", "basis": "folien",
+          "figures": [{"file": "registry-zelle.webp", "alt": "Aufbau einer Registry-Zelle mit Typ und Größe, Schlüssel, Wert und weiteren Feldern", "source": "Kap. 1, S. 19"}],
           "points": [
             {"t": "Die Zelle (cell): Daten/Informationen werden in Zellen abgelegt.", "s": "Kap. 1, S. 19"},
             {"t": "Einordnung: Hive → Blöcke zu 4096 Byte → Behälter (bin) → Zellen.", "s": "Kap. 1, S. 18, 19"}
@@ -57,6 +61,7 @@
       "title": "Automatisierung und Skripte",
       "questions": [
         {"id": "bs-201", "q": "Was bedeutet die Aussage „Die Windows PowerShell arbeitet objektorientiert“?", "basis": "folien",
+          "figures": [{"file": "powershell-pipeline.webp", "alt": "PowerShell-Beispiel mit einer Pipeline, die zurückgegebene Objekte filtert", "source": "Kap. 2, S. 29"}],
           "points": [
             {"t": "Alles sind Objekte; Cmdlets geben strukturierte Objekte zurück (z. B. Get-Process).", "s": "Kap. 2, S. 27, 29"},
             {"t": "Die Pipeline | gibt Objekte weiter.", "s": "Kap. 2, S. 27, 29"},
@@ -108,6 +113,7 @@
           ],
           "extra": "Für Paketmanager: Eine Installation gelingt ganz oder gar nicht. Schlägt ein Schritt fehl, soll kein halb installierter Zustand bleiben. Die Definition steht so nicht in Kapitel 3; nicht jeder Paketmanager beherrscht volles Zurückrollen."},
         {"id": "bs-304", "q": "Was sind Bestandteile eines Softwarepakets?", "basis": "folien",
+          "figures": [{"file": "softwarepaket-bestandteile.webp", "alt": "Vier Bestandteile eines Softwarepakets: Binärdaten und Ressourcen, Konfigurationsdateien, Metadaten und digitale Signatur", "source": "Kap. 3, S. 16"}],
           "points": [
             {"t": "Binärdaten & Ressourcen", "s": "Kap. 3, S. 16"},
             {"t": "Konfigurationsdateien", "s": "Kap. 3, S. 16"},
@@ -160,6 +166,7 @@
           ],
           "extra": "Das Prinzip dahinter: Mit jedem Test wird ungefähr die Hälfte der möglichen Ursachen ausgeschlossen, bis eine Komponente übrig bleibt. Das Wort „halbieren“ steht nicht auf der Folie."},
         {"id": "bs-502", "q": "Welche Aufgabe hat der „Chaos-Monkey“? Zu welcher Strategie zählt er?", "basis": "folien",
+          "figures": [{"file": "chaos-monkey.webp", "alt": "Zwei Illustrationen zum Chaos Monkey an einem Computersystem", "source": "Kap. 5, S. 13"}],
           "points": [
             {"t": "Der Chaos Monkey bricht Systeme absichtlich, z. B. indem er Dienste oder Instanzen im laufenden Betrieb abschaltet.", "s": "Kap. 5, S. 13"},
             {"t": "Dann wird das Verhalten beobachtet, um Schwachstellen zu finden.", "s": "Kap. 5, S. 13"},
@@ -168,6 +175,7 @@
           ],
           "extra": "Der Chaos Monkey stammt von Netflix. Das steht nicht auf der Folie."},
         {"id": "bs-503", "q": "Welche vier Fehlertypen können in einem Betriebssystem auftreten? Welche bekommen Sie praktisch nicht mit?", "basis": "hergeleitet",
+          "figures": [{"file": "fehler-archetypen.webp", "alt": "Fail-Silent ohne sichtbare Symptome, Fail-Loud mit Fehlermeldung, Fail-Slow mit langsamer Reaktion und Fail-Weird mit falschem Verhalten", "source": "Kap. 5, S. 3"}],
           "points": [
             {"t": "Fail-Silent: keine sichtbaren Symptome.", "s": "Kap. 5, S. 2, 3"},
             {"t": "Fail-Loud: klare Fehlermeldung.", "s": "Kap. 5, S. 3"},
@@ -176,6 +184,7 @@
           ],
           "extra": "Praktisch nicht mit bekommt man Fail-Silent, weil es keine sichtbaren Symptome gibt. Die Folie heißt „Fehler-Archetypen“. Wer „nicht mitbekommen“ weiter fasst, kann auch Fail-Slow nennen, weil es oft lange unbemerkt bleibt. Diese Zuordnung steht nicht auf der Folie."},
         {"id": "bs-504", "q": "Erläutern Sie den Begriff „Graceful Degradation“!", "basis": "folien",
+          "figures": [{"file": "graceful-degradation.webp", "alt": "Illustration eines Computers zur Folie über Graceful Degradation", "source": "Kap. 5, S. 15"}],
           "points": [
             {"t": "Das System versagt kontrolliert, nicht abrupt.", "s": "Kap. 5, S. 15"},
             {"t": "Funktionen werden reduziert, das Gesamtsystem bleibt verfügbar.", "s": "Kap. 5, S. 15"},

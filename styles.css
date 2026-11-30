@@ -29,3 +29,4 @@ dialog{border:1px solid #d7e1d3;border-radius:20px;padding:0;color:var(--ink);bo
 .covered td:last-child code{visibility:hidden}.recall{margin-bottom:10px}
 .view-nav{margin-top:18px}.code,.bug-line,.gap,.predict,.code-input,code,pre{font-variant-ligatures:none}
 .basis-folien{background:#d9f0e2;color:#1d5a3b}.basis-hergeleitet{background:#fdf0cf;color:#6d4c00}.basis-fehlt{background:#fbe0d4;color:#7b361c}.catalog-answer:not(:empty){background:#f5f8f3;border-radius:13px;padding:14px 22px;margin-top:16px;line-height:1.65;font-size:15px}.source{color:#4f6a5f;font-size:12px;white-space:nowrap;background:#e3eee7;border-radius:5px;padding:1px 6px}.extra{border-left:4px solid #dd9d4d;background:#fff8ec;padding:10px 15px;margin:12px 0;border-radius:6px}.extra p{margin:5px 0}
+.catalog-figure{margin:12px 0}.catalog-figure img{display:block;max-width:100%;height:auto}.catalog-figure figcaption{margin-top:5px;color:var(--muted);font-size:12px}

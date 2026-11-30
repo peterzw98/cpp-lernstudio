@@ -307,13 +307,14 @@
     card.className = 'task-card'; card.id = item.id;
     const entry = () => state.catalog[item.id] || {answer: '', shown: false, rating: null};
     const save = change => { state.catalog[item.id] = {...entry(), ...change}; persist(); };
-    card.innerHTML = `<div class="task-heading"><span class="task-tag basis-${item.basis}">${BASIS[item.basis]}</span><span class="task-origin">Frage ${number}</span></div><h3>${h(item.q)}</h3><label class="answer-label" for="q-${item.id}">Deine Antwort (Stichworte genügen)</label><textarea id="q-${item.id}" class="answer-input" rows="3"></textarea><div class="task-actions"><button class="button button-dark show">Antwort vergleichen</button><button class="button button-light skip">Weiß ich nicht</button></div><div class="catalog-answer"></div>`;
+    const figures = (item.figures || []).map(figure => `<figure class="catalog-figure"><img src="${h(figure.src)}" alt="${h(figure.alt)}"><figcaption>${h(figure.source)}</figcaption></figure>`).join('');
+    card.innerHTML = `<div class="task-heading"><span class="task-tag basis-${item.basis}">${BASIS[item.basis]}</span><span class="task-origin">Frage ${number}</span></div><h3>${h(item.q)}</h3>${catalogOrder ? '' : figures}<label class="answer-label" for="q-${item.id}">Deine Antwort (Stichworte genügen)</label><textarea id="q-${item.id}" class="answer-input" rows="3"></textarea><div class="task-actions"><button class="button button-dark show">Antwort vergleichen</button><button class="button button-light skip">Weiß ich nicht</button></div><div class="catalog-answer"></div>`;
     const input = card.querySelector('textarea'), show = card.querySelector('.show'), box = card.querySelector('.catalog-answer');
     input.value = entry().answer;
     const sync = () => { show.disabled = input.value.trim().length < 3; };
     const reveal = () => {
       const extra = item.extra ? `<div class="extra"><b>${item.basis === 'fehlt' ? 'Ergänzung – steht nicht in Kapitel 1 bis 3' : 'Ergänzung / Hinweis – nicht aus den Folien'}</b><p>${h(item.extra)}</p></div>` : '';
-      box.innerHTML = `${item.points.length ? `<h4>Das steht in den Folien</h4><ul>${item.points.map(point => `<li>${h(point.t)} <span class="source">${h(point.s)}</span></li>`).join('')}</ul>` : '<p><b>In den drei Foliensätzen gibt es dazu keine Antwort.</b></p>'}${extra}<h4>Wie sicher bist du?</h4><div class="ratings"></div>`;
+      box.innerHTML = `${item.points.length ? `<h4>Das steht in den Folien</h4><ul>${item.points.map(point => `<li>${h(point.t)} <span class="source">${h(point.s)}</span></li>`).join('')}</ul>` : '<p><b>In den drei Foliensätzen gibt es dazu keine Antwort.</b></p>'}${catalogOrder ? figures : ''}${extra}<h4>Wie sicher bist du?</h4><div class="ratings"></div>`;
       for (const [value, text] of [['sitzt', '✓ Sitzt'], ['wackelt', '~ Wackelt'], ['nochmal', '↻ Nochmal']]) {
         const button = document.createElement('button');
         button.className = 'choice rating'; button.textContent = text; button.dataset.value = value;

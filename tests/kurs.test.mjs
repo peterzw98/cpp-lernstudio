@@ -122,6 +122,22 @@ test('Fragenkatalog: alle 31 Fragen mit Quelle oder klarer Kennzeichnung', () =>
     if (item.basis === 'hergeleitet') assert.ok(item.extra, item.id);
   }
 });
+test('BS-Abbildungen sind den Fragen zugeordnet und offline eingebettet', () => {
+  const questions = core.questions(course);
+  const illustrated = questions.filter(item => item.figures?.length);
+  assert.deepEqual(illustrated.map(item => item.id), [
+    'bs-111', 'bs-108', 'bs-110', 'bs-105', 'bs-201', 'bs-304', 'bs-502', 'bs-503', 'bs-504'
+  ]);
+  for (const item of illustrated) {
+    for (const figure of item.figures) {
+      assert.ok(figure.alt.trim(), item.id);
+      assert.match(figure.source, /^Kap\. [1235], S\. \d+$/);
+      assert.match(figure.src, /^data:image\/webp;base64,/);
+      const bytes = Buffer.from(figure.src.split(',')[1], 'base64');
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', item.id);
+    }
+  }
+});
 test('Katalogstand überlebt Export; alte Stände ohne Katalog bleiben lesbar', () => {
   const state = fresh();
   state.catalog['bs-104'] = {answer: '<b>x</b>', shown: true, rating: 'sitzt'};
