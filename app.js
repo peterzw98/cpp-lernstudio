@@ -181,9 +181,18 @@
     input.value = state.answers[task.id] || '';
     const sync = () => { button.disabled = !core.hasAnswer(state, task); card.querySelector('.hint').textContent = button.disabled ? 'Erst selbst versuchen, dann vergleichen.' : ''; };
     input.addEventListener('input', () => { state.answers[task.id] = input.value; persist(); sync(); refreshStatus(); });
-    if (code) input.addEventListener('keydown', event => { // Tab rückt ein; Escape verlässt das Feld für die Tastaturbedienung.
+    if (code) input.addEventListener('keydown', event => { // Escape verlässt das Feld, damit Tab-Einrückung die Tastaturbedienung nicht einsperrt.
       if (event.key === 'Escape') { button.focus(); return; }
-      if (event.key === 'Tab' && !event.shiftKey) { event.preventDefault(); input.setRangeText('  ', input.selectionStart, input.selectionEnd, 'end'); input.dispatchEvent(new Event('input')); }
+      if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey && event.key === 'Tab' || event.isComposing) return;
+      const change = core.codeKey(input.value, input.selectionStart, input.selectionEnd, event.key);
+      if (!change) return;
+      event.preventDefault();
+      input.setSelectionRange(change.from, change.to);
+      // execCommand hält Strg+Z funktionsfähig; setRangeText ist der Ersatz, falls der Browser es nicht kann.
+      if (change.text || change.from !== change.to) {
+        if (!document.execCommand(change.text ? 'insertText' : 'delete', false, change.text)) { input.setRangeText(change.text, change.from, change.to); input.dispatchEvent(new Event('input')); }
+      }
+      input.setSelectionRange(change.caret, change.caret);
     });
     card.querySelector('.stuck').addEventListener('click', () => {
       if (!input.value.includes('Ich komme nicht weiter:')) input.value += (input.value.trim() ? '\n' : '') + (code ? '// ' : '') + 'Ich komme nicht weiter: ';

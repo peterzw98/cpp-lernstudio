@@ -179,5 +179,34 @@ globalThis.CppCore = (() => {
     }
     return list;
   }
-  return {games, questions, openQuestions, createState, validateState, judge, record, hasAnswer, taskDone, progress, stars, xp, maxXp, rank, training, mix, points, examResult, readiness, badges, makeExport, readExport, readArchive};
+  // Editor-Hilfe für C++-Felder: liefert die Ersetzung {from, to, text, caret} oder null (Taste normal verarbeiten).
+  function codeKey(value, start, end, key) {
+    const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+    const indent = value.slice(lineStart, start).match(/^[ \t]*/)[0];
+    const before = value.slice(lineStart, start), next = value[end];
+    const edit = (text, caret = start + text.length, from = start, to = end) => ({from, to, text, caret});
+    if (key === 'Tab') return edit('  ');
+    if (key === '{') return next === undefined || /[\s);}]/.test(next) ? edit('{}', start + 1) : null;
+    if (key === '}') {
+      if (start === end && next === '}') return edit('', start + 1, start, start);
+      // Klammern schon ausgeglichen und die nächste Zeile schließt: leere Zeile entfernen statt doppelt schließen.
+      // shortcut: zählt auch Klammern in Strings und Kommentaren mit, reicht für Übungscode.
+      const lineEnd = value.indexOf('\n', start), count = char => value.split(char).length - 1;
+      if (start === end && /^[ \t]*$/.test(before) && lineEnd >= 0 && /^[ \t]*$/.test(value.slice(start, lineEnd))
+        && /^[ \t]*\}/.test(value.slice(lineEnd + 1)) && count('{') === count('}')) {
+        const brace = value.indexOf('}', lineEnd + 1), removed = lineEnd - lineStart + 1;
+        return edit('', brace + 1 - removed, lineStart, lineEnd + 1);
+      }
+      if (/^[ \t]+$/.test(before)) return edit(indent.slice(0, -2) + '}', lineStart + indent.length - 1, lineStart);
+      return null;
+    }
+    if (key === 'Enter') {
+      const opens = /\{\s*$/.test(before) || /^\s*(public|private|protected):\s*$/.test(before) ? '  ' : '';
+      if (opens && start === end && next === '}') return edit('\n' + indent + '  \n' + indent, start + indent.length + 3);
+      return edit('\n' + indent + opens);
+    }
+    if (key === 'Backspace' && start === end && value[start - 1] === '{' && next === '}') return edit('', start - 1, start - 1, start + 1);
+    return null;
+  }
+  return {codeKey, games, questions, openQuestions, createState, validateState, judge, record, hasAnswer, taskDone, progress, stars, xp, maxXp, rank, training, mix, points, examResult, readiness, badges, makeExport, readExport, readArchive};
 })();

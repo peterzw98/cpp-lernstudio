@@ -98,6 +98,29 @@ test('gemischte Runde bevorzugt offene Fehler', () => {
   games.forEach((game, i) => core.record(state, game, i !== 2));
   assert.equal(core.mix(course, state, 3, () => .5)[0].game.id, games[2].id);
 });
+test('C++-Felder: Klammern schließen und automatisch einrücken', () => {
+  // | markiert die Schreibmarke; type liefert den Text nach dem Tastendruck.
+  const type = (text, key) => {
+    const at = text.indexOf('|'), value = text.replace('|', ''), change = core.codeKey(value, at, at, key);
+    if (!change) return null;
+    const out = value.slice(0, change.from) + change.text + value.slice(change.to);
+    return out.slice(0, change.caret) + '|' + out.slice(change.caret);
+  };
+  assert.equal(type('int main() |', '{'), 'int main() {|}');
+  assert.equal(type('int main() {|}', 'Enter'), 'int main() {\n  |\n}');
+  assert.equal(type('  if (x) {|}', 'Enter'), '  if (x) {\n    |\n  }');
+  assert.equal(type('    a = 1;|', 'Enter'), '    a = 1;\n    |');
+  assert.equal(type('class K {\n  public:|', 'Enter'), 'class K {\n  public:\n    |');
+  assert.equal(type('  x = 1;\n  |', '}'), '  x = 1;\n}|');
+  assert.equal(type('{ a; |}', '}'), '{ a; }|');
+  assert.equal(type('int f() {\n  return 0;\n  |\n}', '}'), 'int f() {\n  return 0;\n}|');
+  assert.equal(type('if (a) {\n  if (b) {\n    x;\n    |\n}', '}'), 'if (a) {\n  if (b) {\n    x;\n  }|\n}');
+  assert.equal(type('f(|)', '{'), 'f({|})');
+  assert.equal(type('|abc', '{'), null);
+  assert.equal(type('x = {|}', 'Backspace'), 'x = |');
+  assert.equal(type('x|', 'Tab'), 'x  |');
+  assert.equal(type('x|', 'a'), null);
+});
 test('Parser versteckt Prüfcode und meldet Fehler', () => {
   assert.equal(shown('a\n//HIDE\nb\n//SHOW\nc'), 'a\nc');
   assert.throws(() => parseBlock('id: x\n'));
