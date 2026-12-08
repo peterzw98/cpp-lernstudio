@@ -45,7 +45,7 @@ globalThis.CppCore = (() => {
       for (const item of questions(course)) if (Object.hasOwn(input.catalog, item.id)) {
         const entry = input.catalog[item.id];
         need(entry && typeof entry === 'object');
-        state.catalog[item.id] = {answer: text(entry.answer, 50000), shown: flag(entry.shown), rating: entry.rating ?? null};
+        state.catalog[item.id] = {shown: flag(entry.shown), rating: entry.rating ?? null};
         need(entry.rating == null || RATINGS.includes(entry.rating));
       }
     }

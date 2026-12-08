@@ -164,14 +164,18 @@ test('BS-Abbildungen sind den Fragen zugeordnet und offline eingebettet', () => 
     }
   }
 });
-test('Katalogstand überlebt Export; alte Stände ohne Katalog bleiben lesbar', () => {
+test('Katalogfortschritt bleibt erhalten; BS-Antworttexte fehlen in Export und Import', () => {
   const state = fresh();
-  state.catalog['bs-104'] = {answer: '<b>x</b>', shown: true, rating: 'sitzt'};
+  const progress = {shown: true, rating: 'sitzt'};
+  state.catalog['bs-104'] = {...progress, answer: 'Alter BS-Antworttext'};
   const payload = JSON.parse(JSON.stringify(core.makeExport(course, state)));
-  assert.equal(core.readExport(payload, course).catalog['bs-104'].answer, '<b>x</b>');
+  assert.deepEqual(payload.state.catalog['bs-104'], progress);
+  assert.deepEqual(core.readExport(payload, course).catalog['bs-104'], progress);
   assert.equal(core.openQuestions(course, core.readExport(payload, course)).length, core.questions(course).length - 1);
+  payload.state.catalog['bs-104'].answer = 'Antwort aus altem Export';
+  assert.deepEqual(core.readExport(payload, course).catalog['bs-104'], progress);
   delete payload.state.catalog;
   assert.deepEqual(Object.keys(core.readExport(payload, course).catalog), []);
-  payload.state.catalog = {'bs-104': {answer: 5, shown: true, rating: null}};
+  payload.state.catalog = {'bs-104': {shown: 5, rating: null}};
   assert.throws(() => core.readExport(payload, course));
 });

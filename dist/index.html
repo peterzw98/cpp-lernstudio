@@ -210,7 +210,7 @@ globalThis.CppCore = (() => {
       for (const item of questions(course)) if (Object.hasOwn(input.catalog, item.id)) {
         const entry = input.catalog[item.id];
         need(entry && typeof entry === 'object');
-        state.catalog[item.id] = {answer: text(entry.answer, 50000), shown: flag(entry.shown), rating: entry.rating ?? null};
+        state.catalog[item.id] = {shown: flag(entry.shown), rating: entry.rating ?? null};
         need(entry.rating == null || RATINGS.includes(entry.rating));
       }
     }
@@ -386,17 +386,22 @@ globalThis.CppCore = (() => {
   // Code zuerst abtrennen, damit * und & darin unberührt bleiben.
   const inline = text => String(text).split(/`([^`]+)`/).map((part, i) => i % 2 ? `<code>${h(part)}</code>` : h(part)).join('').replace(/(<code>.*?<\/code>)|\*\*((?:<code>.*?<\/code>|[^*])+?)\*\*|\*([^*\s<](?:[^*<]*[^*\s<])?)\*/g, (all, code, strong, em) => code || (strong ? `<strong>${strong}</strong>` : `<em>${em}</em>`));
   const lines = text => String(text).split('\n');
+  const catalogDrafts = new Map();
   let state = core.createState(course), view = 'home', storageFailed = false, locked = false;
   let currentPdf = null, toastTimer, examTimer, knownBadges, knownRank, imported = null, mixRound = null, catalogOpen = false, catalogOrder = null;
 
   try {
     const saved = localStorage.getItem(KEY);
     if (saved) {
-      try { state = core.validateState(JSON.parse(saved), course); }
+      let loaded;
+      try { loaded = JSON.parse(saved); state = core.validateState(loaded, course); }
       catch (error) {
         // Unlesbaren Stand erst wegsichern, dann neu beginnen.
         localStorage.setItem(KEY + '.defekt-' + Date.now(), saved);
         warn('Der gespeicherte Lernstand war nicht lesbar. Er wurde im Browser gesichert; du kannst deine letzte Exportdatei importieren.');
+      }
+      if (Object.keys(state.catalog).some(id => Object.hasOwn(loaded.catalog[id], 'answer'))) {
+        localStorage.setItem(KEY, JSON.stringify(state));
       }
     }
   } catch (error) { locked = true; warn('Der Browser erlaubt hier kein Speichern. Sichere deinen Stand über „Lernstand sichern“.'); }
@@ -692,12 +697,13 @@ globalThis.CppCore = (() => {
   function questionCard(item, number) {
     const card = document.createElement('article');
     card.className = 'task-card'; card.id = item.id;
-    const entry = () => state.catalog[item.id] || {answer: '', shown: false, rating: null};
+    const entry = () => state.catalog[item.id] || {shown: false, rating: null};
     const save = change => { state.catalog[item.id] = {...entry(), ...change}; persist(); };
     const figures = (item.figures || []).map(figure => `<figure class="catalog-figure"><img src="${h(figure.src)}" alt="${h(figure.alt)}"><figcaption>${h(figure.source)}</figcaption></figure>`).join('');
     card.innerHTML = `<div class="task-heading"><span class="task-tag basis-${item.basis}">${BASIS[item.basis]}</span><span class="task-origin">Frage ${number}</span></div><h3>${h(item.q)}</h3>${catalogOrder ? '' : figures}<label class="answer-label" for="q-${item.id}">Deine Antwort (Stichworte genügen)</label><textarea id="q-${item.id}" class="answer-input" rows="3"></textarea><div class="task-actions"><button class="button button-dark show">Antwort vergleichen</button><button class="button button-light skip">Weiß ich nicht</button></div><div class="catalog-answer"></div>`;
     const input = card.querySelector('textarea'), show = card.querySelector('.show'), box = card.querySelector('.catalog-answer');
-    input.value = entry().answer;
+    input.autocomplete = 'off';
+    input.value = catalogDrafts.get(item.id) ?? '';
     const sync = () => { show.disabled = input.value.trim().length < 3; };
     const reveal = () => {
       const extra = item.extra ? `<div class="extra"><b>${item.basis === 'fehlt' ? 'Musterantwort' : 'Ergänzung / Hinweis'}</b><p>${h(item.extra)}</p></div>` : '';
@@ -711,7 +717,7 @@ globalThis.CppCore = (() => {
       const mark = () => box.querySelectorAll('.rating').forEach(button => { const on = entry().rating === button.dataset.value; button.classList.toggle('chosen', on); button.setAttribute('aria-pressed', String(on)); });
       mark();
     };
-    input.addEventListener('input', () => { save({answer: input.value}); sync(); });
+    input.addEventListener('input', () => { catalogDrafts.set(item.id, input.value); sync(); });
     show.addEventListener('click', () => { save({shown: true}); reveal(); });
     card.querySelector('.skip').addEventListener('click', () => { save({shown: true, rating: entry().rating || 'nochmal'}); reveal(); refreshStatus(); });
     if (entry().shown && !catalogOrder) reveal();
@@ -721,7 +727,7 @@ globalThis.CppCore = (() => {
   function renderCatalog() {
     const all = core.questions(course), numbers = new Map(all.map((item, i) => [item.id, i + 1]));
     const count = basis => all.filter(item => item.basis === basis).length;
-    $('main').innerHTML = `<section class="stage-header"><div><span class="eyebrow">ZWEITES FACH</span><h1>${h(course.catalog.title)}</h1><p>Nur die ${all.length} Fragen aus dem Katalog. Seitenzahlen meinen die Seite der PDF-Datei. ${count('folien')} Antworten stehen in den Folien, ${count('hergeleitet')} sind daraus hergeleitet, ${count('fehlt')} fehlen dort und sind als Ergänzung markiert.</p><button class="button button-dark" id="quiz">${catalogOrder ? 'Zurück zur Liste' : '🎲 Abfragen (gemischt, offene zuerst)'}</button> ${catalogOrder ? '' : `<button class="button button-light" id="only-open" aria-pressed="${catalogOpen}">${catalogOpen ? 'Alle zeigen' : 'Nur offene zeigen'}</button>`}</div><div class="rank-card"><span>SITZT</span><b id="catalog-done"></b><small>${all.length} Fragen</small></div></section><div id="catalog-list"></div>`;
+    $('main').innerHTML = `<section class="stage-header"><div><span class="eyebrow">ZWEITES FACH</span><h1>${h(course.catalog.title)}</h1><p>Nur die ${all.length} Fragen aus dem Katalog. Seitenzahlen meinen die Seite der PDF-Datei. ${count('folien')} Antworten stehen in den Folien, ${count('hergeleitet')} sind daraus hergeleitet, ${count('fehlt')} fehlen dort und sind als Ergänzung markiert.</p><p>Deine Antworten werden nicht gespeichert. Sie bleiben bis zum Neuladen oder Schließen der Seite verfügbar. Deine Bewertungen bleiben im Lernstand.</p><button class="button button-dark" id="quiz">${catalogOrder ? 'Zurück zur Liste' : '🎲 Abfragen (gemischt, offene zuerst)'}</button> ${catalogOrder ? '' : `<button class="button button-light" id="only-open" aria-pressed="${catalogOpen}">${catalogOpen ? 'Alle zeigen' : 'Nur offene zeigen'}</button>`}</div><div class="rank-card"><span>SITZT</span><b id="catalog-done"></b><small>${all.length} Fragen</small></div></section><div id="catalog-list"></div>`;
     const list = $('catalog-list');
     refreshStatus = () => { $('catalog-done').textContent = String(all.length - core.openQuestions(course, state).length); };
     refreshStatus();
@@ -807,7 +813,7 @@ globalThis.CppCore = (() => {
   $('import-file').addEventListener('change', event => readJson(event, payload => {
     const next = core.readExport(payload, course);
     if ((core.xp(course, state) || Object.values(state.answers).some(text => text.trim())) && !window.confirm('Der Import ersetzt deinen jetzigen Lernstand. Fortfahren?')) return;
-    state = next; persist(); go('home'); toast('Dein Lernstand ist wieder da.');
+    state = next; catalogDrafts.clear(); persist(); go('home'); toast('Dein Lernstand ist wieder da.');
   }));
   $('archive-file').addEventListener('change', event => readJson(event, payload => { imported = core.readArchive(payload); go('archive'); }));
   window.addEventListener('beforeunload', event => { if (storageFailed) { event.preventDefault(); event.returnValue = ''; } });
