@@ -133,11 +133,14 @@ test('jeder Punkt der Klausur-Checkliste kommt vor', () => {
   const text = JSON.stringify(course.blocks.map(({checks, ...block}) => block));
   for (const topic of ['->', 'Referenz-Returnwert', 'Default', 'Initialisierungsliste', 'Copy-Konstruktor', 'clone', 'Destruktor', 'Get-Methode', 'Klassenweite', '*this', 'rein virtuell', 'Vaterkonstruktor', 'Vater::methode()', 'friend class', 'delete[]', 'Selbstzuweisung', 'Typumwandlung', 'operator[]', 'operator>>', 'operator<<', 'unär', '+=', 'throw', 'cerr', 'template <class T>', 'Array von T', 'C++-Strings', 'Rucksack', 'Geldwechseln', 'Adjazenzmatrix', 'Adjazenzliste', 'balanciert', 'Queue', 'Stack', 'Inorder', '1u <<', 'Zwei Söhne', 'elementweise'].map(item => item.toLowerCase())) assert.ok(text.toLowerCase().includes(topic), topic);
 });
-test('Fragenkatalog: alle 31 Fragen mit Quelle oder klarer Kennzeichnung', () => {
+test('Fragenkatalog: alle 33 Fragen mit Quelle oder klarer Kennzeichnung', () => {
   const all = core.questions(course);
-  assert.equal(all.length, 31);
-  assert.equal(new Set(all.map(item => item.id)).size, 31);
-  assert.deepEqual(course.catalog.sections.map(section => section.questions.length), [8, 4, 6, 8, 5]);
+  assert.equal(all.length, 33);
+  assert.equal(new Set(all.map(item => item.id)).size, 33);
+  assert.deepEqual(course.catalog.sections.map(section => section.questions.length), [8, 4, 6, 8, 7]);
+  assert.deepEqual(course.catalog.sections.at(-1).questions.map(item => item.id), [
+    'bs-505', 'bs-503', 'bs-502', 'bs-506', 'bs-504', 'bs-507', 'bs-508'
+  ]);
   for (const item of all) {
     assert.ok(['folien', 'hergeleitet', 'fehlt'].includes(item.basis), item.id);
     if (item.basis === 'fehlt') assert.ok(!item.points.length && item.extra, item.id);
@@ -149,7 +152,7 @@ test('BS-Abbildungen sind den Fragen zugeordnet und offline eingebettet', () => 
   const questions = core.questions(course);
   const illustrated = questions.filter(item => item.figures?.length);
   assert.deepEqual(illustrated.map(item => item.id), [
-    'bs-111', 'bs-108', 'bs-110', 'bs-105', 'bs-201', 'bs-304', 'bs-502', 'bs-503', 'bs-504'
+    'bs-111', 'bs-108', 'bs-110', 'bs-105', 'bs-201', 'bs-304', 'bs-503', 'bs-502', 'bs-504'
   ]);
   for (const item of illustrated) {
     for (const figure of item.figures) {
@@ -166,7 +169,7 @@ test('Katalogstand überlebt Export; alte Stände ohne Katalog bleiben lesbar', 
   state.catalog['bs-104'] = {answer: '<b>x</b>', shown: true, rating: 'sitzt'};
   const payload = JSON.parse(JSON.stringify(core.makeExport(course, state)));
   assert.equal(core.readExport(payload, course).catalog['bs-104'].answer, '<b>x</b>');
-  assert.equal(core.openQuestions(course, core.readExport(payload, course)).length, 30);
+  assert.equal(core.openQuestions(course, core.readExport(payload, course)).length, core.questions(course).length - 1);
   delete payload.state.catalog;
   assert.deepEqual(Object.keys(core.readExport(payload, course).catalog), []);
   payload.state.catalog = {'bs-104': {answer: 5, shown: true, rating: null}};

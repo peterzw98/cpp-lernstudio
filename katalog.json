@@ -17,12 +17,13 @@
             {"t": "Die Dateien heißen Hives (i. d. R. sieben: sechs Systemdateien, eine Benutzerdatei).", "s": "Kap. 1, S. 15, 18"},
             {"t": "Aufbau: Blöcke zu 4096 Byte, erster Block ist der Basisblock; darin Behälter (bin) und Zellen (cells).", "s": "Kap. 1, S. 18, 20"}
           ],
-          "extra": "Fachbegriff, der nicht in den Folien steht: Hive-Dateien beginnen mit der Signatur „regf“, Behälter mit „hbin“."},
+          "extra": "Hive-Dateien beginnen mit der Dateikennung „regf“, Behälter mit „hbin“. Die Registry lässt sich zum Beispiel mit Regedit oder dem Registry-Provider der PowerShell ansehen."},
         {"id": "bs-109", "q": "Welche Dateien wurden verwendet, bevor die Registry entwickelt wurde?", "basis": "folien",
           "points": [
             {"t": "INI-Dateien (Initialisierungsdateien), also Konfigurationsdateien in Textform.", "s": "Kap. 1, S. 6, 13"},
             {"t": "Sie waren im Betriebssystem verstreut und für jedes Programm einzeln abgelegt.", "s": "Kap. 1, S. 13"}
-          ]},
+          ],
+          "extra": "Windows 3.x ist ein Beispiel für ein Betriebssystem, das INI-Dateien für Einstellungen verwendete."},
         {"id": "bs-108", "q": "Aus wie vielen Wurzelknoten besteht die Registry im Regelfall?", "basis": "folien",
           "figures": [{"file": "registry-wurzelschluessel.webp", "alt": "Baumansicht des Windows-Registrierungs-Editors mit den fünf Hauptschlüsseln", "source": "Kap. 1, S. 17"}],
           "points": [
@@ -35,7 +36,8 @@
           "points": [
             {"t": "Zugriff auf Werte durch „Anspringen“.", "s": "Kap. 1, S. 22"},
             {"t": "Weg laut Grafik: Basisblock → Wurzelschlüssel → Wert-Listen-Zelle bzw. Unterschlüsselliste → Wert-Zelle.", "s": "Kap. 1, S. 22 (Grafik)"}
-          ]},
+          ],
+          "extra": "Die Verweise bestehen aus relativen Positionen in der Datei (Offsets). Über sie lässt sich die nächste Zelle gezielt lesen."},
         {"id": "bs-104", "q": "Warum müssen Dienste neugestartet werden, wenn Einstellungen in Systemdateien geändert wurden?", "basis": "hergeleitet",
           "points": [
             {"t": "Dienste und Daemons sind permanente Hintergrundprozesse, sie laufen also während der Änderung weiter.", "s": "Kap. 2, S. 18"},
@@ -48,13 +50,14 @@
             {"t": "Die Zelle (cell): Daten/Informationen werden in Zellen abgelegt.", "s": "Kap. 1, S. 19"},
             {"t": "Einordnung: Hive → Blöcke zu 4096 Byte → Behälter (bin) → Zellen.", "s": "Kap. 1, S. 18, 19"}
           ],
-          "extra": "Nicht verwechseln: Aus Anwendersicht ist der Eintrag das Name-Wert-Paar (Kap. 1, S. 11). Die Folien bezeichnen keine Einheit wörtlich als „kleinste“."},
+          "extra": "Je nach Typ speichert eine Zelle beispielsweise einen Schlüssel, einen Wert, eine Liste von Untereinträgen oder Sicherheitsinformationen (Security Descriptor). Aus Anwendersicht ist ein Registry-Eintrag ein Name-Wert-Paar (Kap. 1, S. 11)."},
         {"id": "bs-107", "q": "Warum liegen die Registry-Daten binär ab?", "basis": "folien",
           "points": [
             {"t": "Geringerer Speicherbedarf.", "s": "Kap. 1, S. 15"},
             {"t": "Schnelle Verarbeitung.", "s": "Kap. 1, S. 15"},
             {"t": "Zum Vergleich: Textinformationen aus INI-Dateien mussten erst geparst/übersetzt werden.", "s": "Kap. 1, S. 13"}
-          ]}
+          ],
+          "extra": "Die Binärstruktur hält Datentypen und Verweise fest. Ein Programm kann die Werte anhand ihres Typs auslesen und andere Zellen über Offsets anspringen."}
       ]
     },
     {
@@ -63,14 +66,15 @@
         {"id": "bs-201", "q": "Was bedeutet die Aussage „Die Windows PowerShell arbeitet objektorientiert“?", "basis": "folien",
           "figures": [{"file": "powershell-pipeline.webp", "alt": "PowerShell-Beispiel mit einer Pipeline, die zurückgegebene Objekte filtert", "source": "Kap. 2, S. 29"}],
           "points": [
-            {"t": "Alles sind Objekte; Cmdlets geben strukturierte Objekte zurück (z. B. Get-Process).", "s": "Kap. 2, S. 27, 29"},
+            {"t": "Cmdlets wie Get-Process geben strukturierte Objekte zurück.", "s": "Kap. 2, S. 27, 29"},
             {"t": "Die Pipeline | gibt Objekte weiter.", "s": "Kap. 2, S. 27, 29"},
             {"t": "Dadurch kann man direkt auf Eigenschaften zugreifen: Get-Service | Where-Object {$_.Status -eq \"Stopped\"}.", "s": "Kap. 2, S. 29 (Beispiel)"},
             {"t": "Cmdlets nach Verb-Substantiv-Schema, Integration mit .NET.", "s": "Kap. 2, S. 27, 28"}
           ],
-          "extra": "Folie 27 schreibt zum Vergleich „Bash gibt Befehle weiter“. Genauer gibt Bash Text weiter, der erst zerlegt werden muss."},
+          "extra": "PowerShell kann Eigenschaften von .NET-Objekten auslesen und deren Methoden aufrufen. Eine Bash-Pipeline verbindet die Standardausgabe eines Befehls mit der Standardeingabe des nächsten. Bei vielen Befehlen fließt dabei Text, den der nächste Befehl auswertet."},
         {"id": "bs-203", "q": "Welcher Datentyp wird in bash-Skripten für Variablen verwendet?", "basis": "folien",
-          "points": [{"t": "String: Es gibt keine Typisierung, alles sind Strings.", "s": "Kap. 2, S. 23"}]},
+          "points": [{"t": "Gewöhnliche skalare Variablen enthalten standardmäßig Zeichenketten (Strings). Mit name=Ada weist man einen Wert zu und mit \"$name\" liest man ihn aus.", "s": "Kap. 2, S. 23"}],
+          "extra": "Das Attribut declare -i wertet Zuweisungen als Ganzzahlausdrücke aus. Zum Beispiel erhält n bei declare -i n=2+3 den Wert 5. Bash unterstützt außerdem indizierte Arrays mit Zahlen als Index und assoziative Arrays mit Zeichenketten als Schlüssel."},
         {"id": "bs-204", "q": "Warum sollen Passwörter und Pfade in Textform nicht Bestandteil eines Skripts sein?", "basis": "hergeleitet",
           "points": [
             {"t": "Ein Skript ist eine Textdatei mit Befehlen. Wer sie lesen kann, sieht auch ein Passwort darin.", "s": "Kap. 2, S. 13 (Textdatei; Schluss hergeleitet)"},
@@ -78,7 +82,7 @@
             {"t": "Stattdessen: Umgebungsvariablen oder Passwortverwaltung (pass, secret-tool, Windows Credential Manager).", "s": "Kap. 2, S. 52"},
             {"t": "Pfade gehören zu den häufigen Fehlerursachen.", "s": "Kap. 2, S. 46"}
           ],
-          "extra": "Zu Pfaden liefern die Folien keine direkte Begründung. Üblich: Feste Pfade gelten nur auf bestimmten Rechnern und verraten Systemaufbau; besser als Parameter oder Variable. Achtung: Für Cron empfehlen die Folien ausdrücklich absolute Pfade (Kap. 2, S. 38, 46)."},
+          "extra": "Ein Passwort im Skript kann auch in der Versionshistorie oder in Protokollen landen. Fest eingetragene Pfade erschweren die Portabilität und können den Systemaufbau offenlegen. Man kann Pfade als Parameter, Variable oder Konfiguration übergeben. Für Cron empfehlen die Folien absolute Pfade (Kap. 2, S. 38, 46)."},
         {"id": "bs-202", "q": "Was sind die Vorteile von automatisierten Betriebssystemen?", "basis": "folien",
           "points": [
             {"t": "Effizienz: Wiederkehrende Aufgaben sind Zeitfresser und laufen automatisch. Beispiel: tägliches Backup um 2 Uhr.", "s": "Kap. 2, S. 8, 12, 38, 41"},
@@ -86,7 +90,7 @@
             {"t": "Konsistenz und Nachvollziehbarkeit durch standardisierte Prozesse. Beispiel: Kontrollskripte oder Richtlinien im Unternehmen.", "s": "Kap. 2, S. 9, 12; Kap. 1, S. 29"},
             {"t": "Skalierbarkeit: Dieselbe Aufgabe läuft ohne Mehraufwand auf vielen Systemen.", "s": "Kap. 2, S. 12"}
           ],
-          "extra": "Die Folie „Motivation für Automatisierung“ nennt genau diese vier Punkte. Die Zuordnung der Beispiele zu den Vorteilen ist von mir, die Beispiele selbst stehen in den Folien."}
+          "extra": "Ein Ausführungsprotokoll zeigt, wann ein automatisierter Lauf stattgefunden hat und ob er erfolgreich war. Damit lassen sich Fehler später leichter nachvollziehen."}
       ]
     },
     {
@@ -99,7 +103,7 @@
             {"t": "Sicherheitsprüfung & Vertrauensketten", "s": "Kap. 3, S. 5"},
             {"t": "Automatisierung & Integration", "s": "Kap. 3, S. 5"}
           ],
-          "extra": "Die Frage verlangt drei, die Folie „Ziele der Paketverwaltung“ nennt vier. Welche drei gemeint sind, ist nicht erkennbar: lerne alle vier und frag im Zweifel nach. Folie 4 fasst „Automatisierung & Konsistenz“ zusammen."},
+          "extra": "Für die drei gefragten Ziele nennt die Lösungssammlung der Lerngruppe einheitliche Installationsprozesse, Nachvollziehbarkeit und Reproduzierbarkeit sowie Sicherheitsprüfung und Vertrauensketten. Die Folie führt zusätzlich Automatisierung und Integration auf."},
         {"id": "bs-302", "q": "Welche Bestandteile bilden die doppelte Schutzschicht von Softwarepaketen?", "basis": "hergeleitet",
           "points": [
             {"t": "Digitale Signatur (GPG) und Prüfsumme (SHA256).", "s": "Kap. 3, S. 31; Prüfsummen: Kap. 2, S. 54"},
@@ -111,19 +115,19 @@
             {"t": "dnf wird mit Transaktionssicherheit beschrieben, Updates mit Rollback-Mechanismen.", "s": "Kap. 3, S. 25, 34"},
             {"t": "Das Prinzip erklärt Kapitel 1 an der Registry: Einzeltransaktionen werden zusammengefasst, sind atomar und können im Fehlerfall zurückgerollt werden.", "s": "Kap. 1, S. 32"}
           ],
-          "extra": "Für Paketmanager: Eine Installation gelingt ganz oder gar nicht. Schlägt ein Schritt fehl, soll kein halb installierter Zustand bleiben. Die Definition steht so nicht in Kapitel 3; nicht jeder Paketmanager beherrscht volles Zurückrollen."},
+          "extra": "Der Paketmanager fasst die Schritte einer Installation, eines Updates oder einer Entfernung zu einer Transaktion zusammen. Ziel ist ein konsistenter Zustand nach Erfolg oder Abbruch. DNF zeigt frühere Transaktionen mit dnf history an. Ob sich eine Änderung vollständig zurückrollen lässt, hängt vom Paketmanager und der konkreten Transaktion ab."},
         {"id": "bs-304", "q": "Was sind Bestandteile eines Softwarepakets?", "basis": "folien",
           "figures": [{"file": "softwarepaket-bestandteile.webp", "alt": "Vier Bestandteile eines Softwarepakets: Binärdaten und Ressourcen, Konfigurationsdateien, Metadaten und digitale Signatur", "source": "Kap. 3, S. 16"}],
           "points": [
             {"t": "Binärdaten & Ressourcen", "s": "Kap. 3, S. 16"},
             {"t": "Konfigurationsdateien", "s": "Kap. 3, S. 16"},
             {"t": "Metadaten: z. B. Name, Version, Architektur, Abhängigkeiten (.spec, control); optional Skripte vor/nach der Installation.", "s": "Kap. 3, S. 16, 36"},
-            {"t": "Digitale Signatur zur Prüfung vor der Installation (GPG, SHA256).", "s": "Kap. 3, S. 16, 31"}
+            {"t": "Digitale Signatur zur Prüfung der Herkunft vor der Installation, z. B. mit GPG.", "s": "Kap. 3, S. 16, 31"}
           ],
           "extra": "Zur Beschreibung der ersten beiden: Binärdaten & Ressourcen sind Programm, Bibliotheken und Hilfsdateien; Konfigurationsdateien enthalten die Voreinstellungen. Die Folie nennt nur die Begriffe."},
         {"id": "bs-305", "q": "Welche Bestandteile sichern die Vertrauenskette zwischen Repository und Client?", "basis": "folien",
           "points": [
-            {"t": "Digitale Signaturen (GPG, SHA256), keine Installation ohne Validierung", "s": "Kap. 3, S. 31"},
+            {"t": "Digitale Signaturen (z. B. mit GPG) und Prüfsummen (z. B. SHA-256). Vor der Installation werden sie geprüft.", "s": "Kap. 3, S. 31"},
             {"t": "Trusted Keys / Keyrings", "s": "Kap. 3, S. 32"},
             {"t": "HTTPS- und TLS-Verbindungen", "s": "Kap. 3, S. 32"},
             {"t": "Revocation Lists bei kompromittierten Schlüsseln", "s": "Kap. 3, S. 32"}
@@ -134,70 +138,74 @@
     },
     {
       "title": "Netzwerkverwaltung",
-      "note": "Zu diesem Abschnitt gibt es in Kapitel 1, 2, 3 und 5 keine Folien. Schick mir das passende Kapitel, dann ersetze ich die Ergänzungen.",
+      "note": "Die Antworten in diesem Abschnitt stützen sich auf die Lösungssammlung der Lerngruppe und auf Fachquellen zum Netzwerkmanagement.",
       "questions": [
         {"id": "bs-401", "q": "Welche Entscheidungen müssen Sie bei der Planung eines Netzwerksystems treffen?", "basis": "fehlt", "points": [],
-          "extra": "Typische Planungsentscheidungen: Topologie und Hierarchie (z. B. Core/Distribution/Access), Adressierung und Segmentierung (IP-Plan, VLANs), Hardware und Verkabelung, Redundanz und Ausfallsicherheit, Sicherheitskonzept (Firewalls, Zugriffsrechte), Management und Überwachung (z. B. SNMP), Kapazität/Skalierbarkeit sowie Budget."},
+          "extra": "Festzulegen sind Topologie und Architektur (z. B. Three-Tier oder Collapsed Two-Tier), Geräte und Verkabelung, Adressierung und Segmentierung (z. B. Subnetze und VLANs), Protokolle und Dienste, Sicherheit und Zugriffsrechte, Redundanz und Wiederherstellungsziele (RTO/RPO) sowie Management und Überwachung (z. B. SNMP). Auch Kapazität, Skalierbarkeit und Budget gehören zur Planung."},
         {"id": "bs-402", "q": "Von welchen Perspektiven aus können Sie ein Netzwerk betrachten?", "basis": "fehlt", "points": [],
-          "extra": "Gängige Einteilung im Netzwerkmanagement: physische Sicht (Geräte, Kabel, Standorte), logische Sicht (Adressen, Subnetze, VLANs, Routing), funktionale Sicht (Dienste und Aufgaben) und organisatorische Sicht (Zuständigkeiten, Gruppen von Managed Objects). Welche Einteilung der Dozent meint, ist ohne Folie offen."},
+          "extra": "Im OSI-Netzwerkmanagement gibt es vier Perspektiven. Das Informationsmodell beschreibt die verwalteten Objekte (Managed Objects, MIB). Das Organisationsmodell ordnet Rollen und Zuständigkeiten (Manager, Agent, Domänen). Das Kommunikationsmodell beschreibt den Austausch von Abfragen, Steuerbefehlen und Meldungen. Das Funktionsmodell beschreibt die Managementaufgaben (FCAPS: Fehler, Konfiguration, Abrechnung, Leistung, Sicherheit)."},
         {"id": "bs-403", "q": "Was regeln RTO und RPO?", "basis": "fehlt", "points": [],
-          "extra": "RTO (Recovery Time Objective): wie lange ein System nach einem Ausfall höchstens ausfallen darf, bis es wieder läuft. RPO (Recovery Point Objective): wie viel Datenverlust (gemessen als Zeitspanne seit der letzten Sicherung) höchstens hingenommen wird. Beide legen fest, wie Backup und Wiederherstellung ausgelegt sein müssen."},
+          "extra": "RTO (Recovery Time Objective) gibt die maximal tolerierbare Dauer bis zur Wiederherstellung des Betriebs an. RPO (Recovery Point Objective) gibt an, wie weit der wiederherstellbare Datenstand zum Zeitpunkt des Ausfalls höchstens zurückliegen darf. Beispiel: Bei RPO = 1 Stunde dürfen höchstens die Änderungen der letzten Stunde verloren gehen."},
         {"id": "bs-404", "q": "Wann kommt das Computer Emergency Response Team zum Einsatz?", "basis": "fehlt", "points": [],
-          "extra": "Bei IT-Sicherheitsvorfällen: z. B. Angriffe, Malware-Befall, Datenabfluss oder kritische Schwachstellen. Das CERT analysiert den Vorfall, begrenzt den Schaden, koordiniert die Behebung und warnt bzw. informiert andere."},
+          "extra": "Ein CERT hilft bei IT-Sicherheitsvorfällen wie Angriffen, Malware-Befall und Datenabfluss. Es analysiert den Vorfall, begrenzt den Schaden und koordiniert die Behebung und Wiederherstellung. Es warnt auch vor neuen Bedrohungen und kritischen Schwachstellen."},
         {"id": "bs-405", "q": "In welcher Netzwerkperspektive sehen Sie Organisationsgruppen von Managed Objects?", "basis": "fehlt", "points": [],
-          "extra": "Vermutlich in der organisatorischen (bzw. logischen/administrativen) Sicht: Managed Objects werden dort nach Zuständigkeit, Standort oder Abteilung gruppiert. Ohne Folie nicht sicher – Begriff mit der Mitschrift abgleichen."},
-        {"id": "bs-406", "q": "Trapping ist effizienter als unsicherer als Polling. Warum ?", "basis": "fehlt", "points": [],
-          "extra": "Beim Polling fragt der Manager die Geräte regelmäßig ab – das erzeugt ständig Netzlast, auch wenn nichts passiert. Beim Trapping meldet das Gerät (Agent) sich nur bei einem Ereignis von selbst: weniger Last, schnellere Meldung, also effizienter. Unsicherer, weil Traps (bei SNMP über UDP) verloren gehen können, ohne dass es jemand merkt, und ein ausgefallenes Gerät gar keinen Trap mehr senden kann. (Der Katalog meint wohl „effizienter, aber unsicherer“.)"},
+          "extra": "Im Organisationsmodell. Es gruppiert Managed Objects zu Managementdomänen und beschreibt, welche Manager und Agenten für sie zuständig sind."},
+        {"id": "bs-406", "q": "Trapping ist effizienter, aber unsicherer als Polling. Warum?", "basis": "fehlt", "points": [],
+          "extra": "Beim Trapping meldet der Agent Ereignisse von sich aus. Das spart regelmäßige Abfragen und kann die Meldung beschleunigen. SNMP-Traps werden typischerweise per UDP und ohne Empfangsbestätigung gesendet. Sie können unbemerkt verloren gehen. Fällt der Agent oder die Verbindung aus, bleibt die Meldung aus. Beim Polling fällt die fehlende Antwort bei der nächsten Abfrage auf."},
         {"id": "bs-407", "q": "Was wird in der Management Information Base abgespeichert?", "basis": "fehlt", "points": [],
-          "extra": "Die MIB beschreibt die Managed Objects eines Geräts, die per SNMP abgefragt oder gesetzt werden können: z. B. Systemname, Interface-Status, Zähler für Datenverkehr und Fehler. Sie ist hierarchisch als Baum organisiert, jedes Objekt hat eine eindeutige OID (Object Identifier)."},
+          "extra": "Die MIB erfasst die verwalteten Objekte eines Geräts, etwa Systemname, Schnittstellenstatus und Verkehrszähler. Sie sind hierarchisch organisiert und über OIDs (Object Identifiers) adressierbar. Der SNMP-Agent liefert die aktuellen Werte und kann schreibbare Werte ändern."},
         {"id": "bs-408", "q": "Welche Ebene wird beim Collapsed Two-Tier-Layer-System eingespart?", "basis": "fehlt", "points": [],
-          "extra": "Im klassischen Drei-Schichten-Modell gibt es Core, Distribution und Access. Beim Collapsed Core (Two-Tier) werden Core- und Distribution-Ebene zusammengelegt – eingespart wird also eine eigene Distribution- bzw. Core-Ebene; übrig bleiben Core/Distribution und Access."}
+          "extra": "Die separate Distribution-Ebene entfällt. Ihre Aufgaben übernimmt die gemeinsame Core-/Distribution-Ebene (Collapsed Core). Die Access-Ebene bleibt bestehen."}
       ]
     },
     {
       "title": "Betriebssystemverwaltung",
       "questions": [
-        {"id": "bs-501", "q": "Wie gehen Sie bei einer „Binary-Search“ vor?", "basis": "folien",
+        {"id": "bs-505", "q": "An welcher Stelle werden Canary-Requests verwendet? Was passiert dabei?", "basis": "hergeleitet",
           "points": [
-            {"t": "Binary Search ist eine der Denkstrategien der OS-Diagnose: Komponenten isolieren.", "s": "Kap. 5, S. 4, 10"},
-            {"t": "Den Fehler systematisch eingrenzen nach Netzwerk vs. Applikation vs. Storage vs. Kernel.", "s": "Kap. 5, S. 10"},
-            {"t": "Dienst für Dienst abschalten bzw. umleiten und prüfen, ob der Fehler bleibt.", "s": "Kap. 5, S. 10"},
-            {"t": "Mit Canary-Requests und Health Checks prüfen, welcher Teil noch funktioniert.", "s": "Kap. 5, S. 10"}
+            {"t": "Bei der Binary-Search-Diagnose helfen Canary-Requests und Health Checks, Komponenten zu isolieren. Dazu lassen sich Dienste gezielt abschalten oder Anfragen umleiten, um Netzwerk, Anwendung, Massenspeicher und Kernel als Ursachen einzugrenzen.", "s": "Kap. 5, S. 12"}
           ],
-          "extra": "Das Prinzip dahinter: Mit jedem Test wird ungefähr die Hälfte der möglichen Ursachen ausgeschlossen, bis eine Komponente übrig bleibt. Das Wort „halbieren“ steht nicht auf der Folie."},
-        {"id": "bs-502", "q": "Welche Aufgabe hat der „Chaos-Monkey“? Zu welcher Strategie zählt er?", "basis": "folien",
-          "figures": [{"file": "chaos-monkey.webp", "alt": "Zwei Illustrationen zum Chaos Monkey an einem Computersystem", "source": "Kap. 5, S. 13"}],
-          "points": [
-            {"t": "Der Chaos Monkey bricht Systeme absichtlich, z. B. indem er Dienste oder Instanzen im laufenden Betrieb abschaltet.", "s": "Kap. 5, S. 13"},
-            {"t": "Dann wird das Verhalten beobachtet, um Schwachstellen zu finden.", "s": "Kap. 5, S. 13"},
-            {"t": "Lernen durch Experimente, nicht durch Monitoring.", "s": "Kap. 5, S. 13"},
-            {"t": "Er zählt zur Strategie Chaos Engineering, also zum kontrollierten Chaos, z. B. I/O-Chaos oder Netzwerkchaos.", "s": "Kap. 5, S. 12, 13, 14"}
-          ],
-          "extra": "Der Chaos Monkey stammt von Netflix. Das steht nicht auf der Folie."},
+          "extra": "Man schickt eine Testanfrage mit bekanntem Soll-Ergebnis über einen bestimmten Pfad und bewertet Antwortinhalt, Fehler und Antwortzeit. Auch eine korrekte, aber auffällig langsame Antwort kann auf eine Störung hinweisen. Bei der Binary-Search-Diagnose versucht man, den Kreis der möglichen Ursachen mit jedem Test ungefähr zu halbieren."},
         {"id": "bs-503", "q": "Welche vier Fehlertypen können in einem Betriebssystem auftreten? Welche bekommen Sie praktisch nicht mit?", "basis": "hergeleitet",
-          "figures": [{"file": "fehler-archetypen.webp", "alt": "Fail-Silent ohne sichtbare Symptome, Fail-Loud mit Fehlermeldung, Fail-Slow mit langsamer Reaktion und Fail-Weird mit falschem Verhalten", "source": "Kap. 5, S. 3"}],
+          "figures": [{"file": "fehler-archetypen.webp", "alt": "Fail-Silent ohne sichtbare Symptome, Fail-Loud mit Fehlermeldung, Fail-Slow mit langsamer Reaktion und Fail-Weird mit falschem Verhalten", "source": "Kap. 5, S. 5"}],
           "points": [
-            {"t": "Fail-Silent: keine sichtbaren Symptome.", "s": "Kap. 5, S. 2, 3"},
-            {"t": "Fail-Loud: klare Fehlermeldung.", "s": "Kap. 5, S. 3"},
-            {"t": "Fail-Slow: unerklärlich langsame Reaktion.", "s": "Kap. 5, S. 3"},
-            {"t": "Fail-Weird: zufälliges, falsches Verhalten.", "s": "Kap. 5, S. 3"}
+            {"t": "Fail-Silent: keine sichtbaren Symptome.", "s": "Kap. 5, S. 5"},
+            {"t": "Fail-Loud: klare Fehlermeldung.", "s": "Kap. 5, S. 5"},
+            {"t": "Fail-Slow: unerklärlich langsame Reaktion.", "s": "Kap. 5, S. 5"},
+            {"t": "Fail-Weird: zufälliges, falsches Verhalten.", "s": "Kap. 5, S. 5"}
           ],
-          "extra": "Praktisch nicht mit bekommt man Fail-Silent, weil es keine sichtbaren Symptome gibt. Die Folie heißt „Fehler-Archetypen“. Wer „nicht mitbekommen“ weiter fasst, kann auch Fail-Slow nennen, weil es oft lange unbemerkt bleibt. Diese Zuordnung steht nicht auf der Folie."},
+          "extra": "Aus den Beschreibungen folgt: Fail-Silent bekommt man praktisch nicht mit, weil es keine sichtbaren Symptome gibt."},
+        {"id": "bs-502", "q": "Welche Aufgabe hat der „Chaos-Monkey“?", "basis": "folien",
+          "figures": [{"file": "chaos-monkey.webp", "alt": "Zwei Illustrationen zum Chaos Monkey an einem Computersystem", "source": "Kap. 5, S. 19"}],
+          "points": [
+            {"t": "Der Chaos Monkey löst im Rahmen von Chaos Engineering absichtlich Ausfälle aus. Dabei beobachtet das Team die Reaktion des Systems, um Schwachstellen zu finden.", "s": "Kap. 5, S. 18, 19"}
+          ],
+          "extra": "Beispiel: Der Chaos Monkey schaltet eine zufällig ausgewählte laufende Instanz ab. Das Team prüft, ob die übrigen Instanzen deren Anfragen übernehmen. So lassen sich Schwachstellen vor einem echten Ausfall erkennen."},
+        {"id": "bs-506", "q": "Welche Systeme sind vom „2038-Problem“ betroffen? Was passiert dann?", "basis": "folien",
+          "points": [
+            {"t": "Betroffen sind Systeme und Anwendungen, die Unix-Zeitstempel als vorzeichenbehaftete 32-Bit-Zahl speichern oder verarbeiten.", "s": "Kap. 5, S. 32"},
+            {"t": "Der letzte darstellbare Zeitpunkt ist der 19. Januar 2038 um 03:14:07 UTC. Eine Sekunde später kommt es zum Überlauf. Datumsberechnungen können falsche Werte liefern und zeitabhängige Funktionen ausfallen.", "s": "Kap. 5, S. 32"},
+            {"t": "Abhilfe schafft die Umstellung auf 64-Bit-Zeitwerte.", "s": "Kap. 5, S. 32"}
+          ],
+          "extra": "Bei typischem Zweierkomplement-Überlauf springt der Zeitwert auf den 13. Dezember 1901 um 20:45:52 UTC. Entscheidend ist das verwendete Zeitformat."},
         {"id": "bs-504", "q": "Erläutern Sie den Begriff „Graceful Degradation“!", "basis": "folien",
-          "figures": [{"file": "graceful-degradation.webp", "alt": "Illustration eines Computers zur Folie über Graceful Degradation", "source": "Kap. 5, S. 15"}],
+          "figures": [{"file": "graceful-degradation.webp", "alt": "Illustration eines Computers zur Folie über Graceful Degradation", "source": "Kap. 5, S. 21"}],
           "points": [
-            {"t": "Das System versagt kontrolliert, nicht abrupt.", "s": "Kap. 5, S. 15"},
-            {"t": "Funktionen werden reduziert, das Gesamtsystem bleibt verfügbar.", "s": "Kap. 5, S. 15"},
-            {"t": "OS und Anwendungen versuchen, die Stabilität zu wahren.", "s": "Kap. 5, S. 15"},
-            {"t": "Das setzt eine robuste Architektur für kritische Dienste voraus; Thema im Chaos Engineering.", "s": "Kap. 5, S. 15"}
+            {"t": "Bei einem Fehler oder Überlast reduziert das System seinen Funktionsumfang kontrolliert. Wichtige Dienste bleiben verfügbar.", "s": "Kap. 5, S. 21"},
+            {"t": "Betriebssystem und Anwendungen halten den Betrieb mit einer robusten Architektur für kritische Dienste möglichst stabil.", "s": "Kap. 5, S. 21"}
           ],
-          "extra": "Beispiel, das nicht auf der Folie steht: Ein Shop zeigt keine Empfehlungen mehr an, Bestellen funktioniert aber weiter."},
-        {"id": "bs-505", "q": "An welcher Stele werden Canary-Requests verwendet? Was passiert dabei?", "basis": "hergeleitet",
+          "extra": "Beispiel: Die Produktempfehlungen eines Onlineshops fallen aus. Kunden können weiterhin bestellen."},
+        {"id": "bs-507", "q": "Welche Aufgabe hat ein Kernel-Worker?", "basis": "folien",
           "points": [
-            {"t": "Bei der Binary-Search-Diagnose, also bei den Diagnosestrategien, zusammen mit Health Checks.", "s": "Kap. 5, S. 10"},
-            {"t": "Ziel dort: Komponenten isolieren und Netzwerk, Applikation, Storage und Kernel voneinander abgrenzen.", "s": "Kap. 5, S. 10"}
+            {"t": "Ein Kernel-Worker ist ein Hintergrundthread des Kernels. Er arbeitet aufgeschobene Aufgaben ab, etwa Arbeit, die außerhalb eines Interrupt-Handlers ausgeführt werden muss.", "s": "Kap. 5, S. 29"},
+            {"t": "Dazu können Aufräumarbeiten in Subsystemen gehören. Solche Hintergrundarbeit kann kurzfristig mehr CPU-Zeit im Kernel beanspruchen.", "s": "Kap. 5, S. 29"}
+          ]},
+        {"id": "bs-508", "q": "Wie profitiert der Nutzer vom „Lazy-Allocation“-Prinzip?", "basis": "folien",
+          "points": [
+            {"t": "Physische Speicherseiten werden erst beim Zugriff bereitgestellt. Beim ersten Zugriff löst die CPU einen Page Fault aus, den das Betriebssystem behandelt.", "s": "Kap. 5, S. 23"},
+            {"t": "Programme können schneller starten und belegen weniger RAM, wenn sie einen Teil des reservierten Speichers nie nutzen.", "s": "Kap. 5, S. 23"}
           ],
-          "extra": "Was dabei passiert, steht nicht auf der Folie: Eine harmlose Test-Anfrage (der „Kanarienvogel“) wird gezielt an eine Komponente oder einen Dienst geschickt. Kommt eine korrekte Antwort, funktioniert dieser Teil; bleibt sie aus oder ist falsch, liegt der Fehler dort oder davor. Nicht mit Canary Releases verwechseln, bei denen eine neue Version zuerst an wenige Nutzer geht."}
+          "extra": "Die Arbeit für tatsächlich benutzte Seiten fällt beim ersten Zugriff an. Nie benutzte Seiten benötigen keinen physischen Speicher."}
       ]
     }
   ]

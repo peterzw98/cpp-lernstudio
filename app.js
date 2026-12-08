@@ -310,7 +310,7 @@
       else { const b = document.createElement('button'); b.className = 'choice'; b.textContent = `Übung: ${task.title} (${state.ratings[task.id]})`; b.addEventListener('click', () => { go('block', block.id); document.getElementById(task.id).scrollIntoView(); }); box.append(b); }
     }
   }
-  const BASIS = {folien: 'Aus den Folien', hergeleitet: 'Aus Folien hergeleitet', fehlt: 'Nicht in den Folien'};
+  const BASIS = {folien: 'Aus den Folien', hergeleitet: 'Aus Folien hergeleitet', fehlt: 'Fachliche Ergänzung'};
   function questionCard(item, number) {
     const card = document.createElement('article');
     card.className = 'task-card'; card.id = item.id;
@@ -322,8 +322,8 @@
     input.value = entry().answer;
     const sync = () => { show.disabled = input.value.trim().length < 3; };
     const reveal = () => {
-      const extra = item.extra ? `<div class="extra"><b>${item.basis === 'fehlt' ? 'Ergänzung – steht nicht in Kapitel 1 bis 3' : 'Ergänzung / Hinweis – nicht aus den Folien'}</b><p>${h(item.extra)}</p></div>` : '';
-      box.innerHTML = `${item.points.length ? `<h4>Das steht in den Folien</h4><ul>${item.points.map(point => `<li>${h(point.t)} <span class="source">${h(point.s)}</span></li>`).join('')}</ul>` : '<p><b>In den drei Foliensätzen gibt es dazu keine Antwort.</b></p>'}${catalogOrder ? figures : ''}${extra}<h4>Wie sicher bist du?</h4><div class="ratings"></div>`;
+      const extra = item.extra ? `<div class="extra"><b>${item.basis === 'fehlt' ? 'Musterantwort' : 'Ergänzung / Hinweis'}</b><p>${h(item.extra)}</p></div>` : '';
+      box.innerHTML = `${item.points.length ? `<h4>Das steht in den Folien</h4><ul>${item.points.map(point => `<li>${h(point.t)} <span class="source">${h(point.s)}</span></li>`).join('')}</ul>` : ''}${catalogOrder ? figures : ''}${extra}<h4>Wie sicher bist du?</h4><div class="ratings"></div>`;
       for (const [value, text] of [['sitzt', '✓ Sitzt'], ['wackelt', '~ Wackelt'], ['nochmal', '↻ Nochmal']]) {
         const button = document.createElement('button');
         button.className = 'choice rating'; button.textContent = text; button.dataset.value = value;
