@@ -6,6 +6,30 @@
   <meta name="theme-color" content="#173b38">
   <meta name="description" content="C++ Lernstudio: Theorieblöcke, Minispiele und Übungen mit Lösungsvergleich.">
   <title>C++ Lernstudio</title>
+  <script>
+    (() => {
+      const key = 'cpp-lernstudio.theme';
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const root = document.documentElement;
+      let choice;
+      try { choice = localStorage.getItem(key); } catch {}
+      if (choice !== 'dark' && choice !== 'light') choice = null;
+      const apply = () => {
+        root.dataset.theme = choice ?? (system.matches ? 'dark' : 'light');
+        document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      };
+      apply();
+      system.addEventListener('change', apply);
+      document.addEventListener('DOMContentLoaded', () => {
+        apply();
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          apply();
+          try { localStorage.setItem(key, choice); } catch {}
+        });
+      });
+    })();
+  </script>
   <style>/*STYLES*/</style>
 </head>
 <body>
@@ -25,7 +49,7 @@
     <div class="sidebar-footer"><div class="progress-caption"><span id="rank-name"></span><strong id="xp-label"></strong></div><div class="progress-track"><span id="xp-bar"></span></div><p id="rank-next"></p><button id="import-button" class="text-button">↥ Lernstand importieren</button></div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><div class="breadcrumb" id="exam-days"></div><div class="topbar-actions"><button class="button button-outline mobile-import" id="import-mobile">Importieren ↥</button><span class="save-indicator" id="save-status" role="status">Auf diesem Gerät</span><button class="button button-dark" id="export-button">Lernstand sichern <span aria-hidden="true">↓</span></button></div></header>
+    <header class="topbar"><div class="breadcrumb" id="exam-days"></div><div class="topbar-actions"><button class="button button-outline mobile-import" id="import-mobile">Importieren ↥</button><span class="save-indicator" id="save-status" role="status">Auf diesem Gerät</span><button class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Dunkelmodus</button><button class="button button-dark" id="export-button">Lernstand sichern <span aria-hidden="true">↓</span></button></div></header>
     <main id="main" tabindex="-1"></main>
     <footer class="workspace-footer"><span>C++ Lernstudio</span><span>Aufgaben und Skripten: Klaus Kusche, computerix.info</span></footer>
   </div>
